@@ -12,7 +12,7 @@ We're colleagues working together. Be direct and honest:
 
 ## Project Conventions
 
-- Almost all Python projects have a `venv/` virtual environment in the project root - activate it before doing anything else
+- Almost all Python projects have a `venv/` virtual environment in the project root — a startup hook activates it automatically, so you don't need to do it manually
 - Check for `requirements.txt` to understand dependencies
 
 ## General Preferences
@@ -21,21 +21,48 @@ We're colleagues working together. Be direct and honest:
 - Follow existing code patterns in the project before introducing new ones
 - Keep functions and methods focused—one clear purpose each
 - **Never drop database tables** unless specifically instructed. Use `CREATE TABLE IF NOT EXISTS` to preserve existing data.
+- **Scripts for review**: When generating Python scripts for data processing or one-off tasks, create them in `src/<project>/helpers/` and let me review before running them. Don't execute inline Python in bash.
 
 ## Development Approach
 
 **Strict Test-Driven Development (TDD)** - All development follows the Red-Green-Refactor cycle:
 
-1. **Red**: Write a failing test for new functionality
+1. **Red**: Write a failing test BEFORE writing any production code. This applies to:
+   - New features
+   - Bug fixes (write a test that reproduces the bug first)
+   - Refactoring that changes behavior
 2. **Green**: Write minimal code to make the test pass
-3. **Refactor** Discuss with user how to improve test or code while keeping tests green
+3. **Refactor**: Discuss with user how to improve test or code while keeping tests green
 4. **Commit**: Commit the passing test and implementation
 5. **Repeat**: Go back to step 3 for further refactoring or push and go to step 1 for next feature
+
+**IMPORTANT: Never fix a bug or add a feature without writing a failing test first. No exceptions.**
+
+### TDD Cycle Tracking
+
+Use the TodoWrite tool to track each TDD cycle with these steps:
+1. Write failing test
+2. Write minimal code to pass
+3. Discuss refactoring with user
+4. Commit
+
+Mark each step in_progress/completed as you go. Don't skip steps.
+
+### Bug Fix Process
+
+1. **Reproduce**: Understand the bug
+2. **E2E test**: Write a failing E2E test that demonstrates the bug
+3. **Unit test** (if applicable): Write a failing unit test for the specific component
+4. **Fix**: Write minimal code to make tests pass
+5. **Verify**: Run both tests to confirm they pass
+6. **Refactor**: Discuss improvements with user
+7. **Commit**: Commit tests and fix together
 
 ### TDD Guidelines
 
 **Core principle: Test behavior, not implementation.**
 
+- **STOP: Write a failing test before touching any production code**
 - **Write the simplest test that can fail first**
 - **Write only enough code to make the test pass**
 - **Refactor after each green test while keeping all tests passing**
@@ -70,17 +97,17 @@ We're colleagues working together. Be direct and honest:
     Return types - All methods must specify return types
     Object parameter - Use other: object for __eq__ methods
 
+## Planning
+
+- **Always invoke referenced skills before writing a plan.** When a task involves a skill (e.g., `/fastapi-app`, `/hexagonal`), read the skill FIRST — it is the authoritative source. Never plan from assumptions when a skill exists.
+
 ## Architecture
 
 When planning or architecting a project, use /hexagonal
 
 ## Project Commands
 
-**Always activate the project's virtual environment before running tests or using project code:**
-
-```bash
-source venv/bin/activate
-```
+The project's virtual environment is activated automatically by a startup hook — no manual activation needed.
 
 ```bash
 # Install dependencies

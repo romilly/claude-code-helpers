@@ -4,3 +4,4 @@ pytest
 coverage
 pyright
 PyHamcrest
+ruff

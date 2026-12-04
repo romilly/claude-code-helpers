@@ -1,3 +1,8 @@
+---
+name: builders
+description: Test data builder guide. Use when test setup is verbose, deeply nested or repeated across many tests.
+---
+
 # Test Data Builders Guide
 
 ## When to Create Builders

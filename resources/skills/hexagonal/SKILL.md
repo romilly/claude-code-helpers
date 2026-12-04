@@ -1,3 +1,8 @@
+---
+name: hexagonal
+description: Hexagonal architecture (ports and adapters) and walking skeleton guide for Python projects. Use when planning or architecting a project, adding a port or adapter, or starting a new feature end to end.
+---
+
 # Hexagonal Architecture and Walking Skeleton
 
 ## Architecture Principles
@@ -14,7 +19,10 @@ Structure:
 src/project_name/
 ├── domain/           # Pure business logic, no I/O
 ├── ports/            # Abstract interfaces (ABCs)
-└── adapters/         # Implementations (fake, real)
+└── adapters/         # Real implementations only
+
+tests/
+└── adapters/         # Fake implementations for testing
 ```
 
 ## Walking Skeleton
@@ -37,6 +45,6 @@ The skeleton proves the architecture works before investing in real functionalit
 - Ports as ABCs with explicit signatures
 - Fake adapters implementing the port interface
 - Constructor injection so dependencies are visible
-- Contract tests verifying fakes and real adapters both satisfy ports
+- Contract tests verifying real adapters satisfy ports
 
-Fake adapters must be fully functional, just using in-memory storage.
+Fake adapters must be fully functional, just using in-memory storage. Fakes are test infrastructure — do NOT write tests for fakes. Contract tests exist to verify *real* adapters (e.g. Postgres, filesystem) correctly implement the port interface.

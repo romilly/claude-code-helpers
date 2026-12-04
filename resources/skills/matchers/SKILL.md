@@ -1,3 +1,8 @@
+---
+name: matchers
+description: PyHamcrest custom matcher guide. Use when several tests check the same object's properties, or when assertions are verbose or give unhelpful failure messages.
+---
+
 # PyHamcrest Custom Matchers Guide
 
 ## When to Create a Custom Matcher
