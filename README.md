@@ -73,6 +73,10 @@ review one commit per row afterwards.
 Projects using it need `pytest`, `ruff` and `pyright` in their venv, plus `coverage`
 (and optionally `radon` and `mutmut`) for diagnosis.
 
+## Running OpenCode in Docker
+
+`docker/opencode/` runs [OpenCode](https://opencode.ai) in a container against one project, using a local Ollama model and the same `CLAUDE.md` and skills. See its README.
+
 ## Development
 
 ```bash
