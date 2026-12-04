@@ -1,11 +1,23 @@
 ---
 name: refactoring
-description: Python refactoring — diagnose code smells, write a refactoring plan (REFACTOR.md), pin behaviour with characterization tests, then apply one structural change at a time behind a quality gate (tests untouched, pytest green, no new ruff or pyright issues). Includes a catalogue of transformations (dictionary dispatch, polymorphism, hierarchy collapse, sentinel-padded sequences, regex-driven readers, accessor methods, typing.cast for impossibilities). Use whenever the user asks to refactor, simplify, clean up, restructure, untangle, find code smells, plan a refactoring, apply a row from REFACTOR.md, or "make less isinstance-y" any Python code — including parsers and tokenizers — even if they don't say the word "refactor". Also use when the user asks "can you use a dispatcher / regex / find / cast / peek / sentinel here?" or "why is the match/assert necessary?" — those are refactoring invitations.
+description: Python refactoring — the refactor step of a TDD cycle, or a planned clean-up: diagnose code smells, write a refactoring plan (REFACTOR.md), pin behaviour with characterization tests, then apply one structural change at a time behind a quality gate (tests untouched, pytest green, no new ruff or pyright issues). Includes a catalogue of transformations (dictionary dispatch, polymorphism, hierarchy collapse, sentinel-padded sequences, regex-driven readers, accessor methods, typing.cast for impossibilities). Use whenever the user asks to refactor, simplify, clean up, restructure, untangle, find code smells, plan a refactoring, apply a row from REFACTOR.md, or "make less isinstance-y" any Python code — including parsers and tokenizers — even if they don't say the word "refactor". Also use when the user asks "can you use a dispatcher / regex / find / cast / peek / sentinel here?" or "why is the match/assert necessary?" — those are refactoring invitations.
 ---
 
 # Python Refactoring
 
-Refactoring is green-to-green: the code's structure changes, its behaviour doesn't. Tests define behaviour, so tests are never edited during refactoring. Never mix refactoring with new behaviour or bug fixes.
+Refactoring is green-to-green: the code's structure changes, its behaviour doesn't. Never mix refactoring with new behaviour or bug fixes.
+
+## Which Kind of Refactoring?
+
+Decide this first, because the rules differ.
+
+1. **The refactor step of a TDD cycle** (the usual case in an interactive session). A test has just gone green, and you and the user look at how to improve the test or the code. Discuss the options with the user, apply what they choose, and run the tests. Test code may be refactored too, as long as each test still asserts the same behaviour and everything stays green. No plan file, no baseline, no gate. Use `references/techniques.md` and `references/smells.md` for ideas, and "Choosing Between Options" below to compare them.
+2. **Planned refactoring with a person present.** The user wants a larger clean-up of existing code. Follow phases 1–4 below. From phase 3 onwards the tests are the fixed reference: don't change them, and stop after each row so the user can review the diff. If a row needs a test change, say so and let the user decide.
+3. **Unattended refactoring** (scheduled or headless run, nobody to ask). Always planned. Follow phases 1–4 strictly, including the unattended rules in phase 4. Never start phase 4 unless `REFACTOR.md` has been reviewed by a person and committed, and the baseline is tagged. Tests are never touched.
+
+If you're unsure which applies, and a person is present, ask. If nobody is present, it's the third kind.
+
+## Planned Refactoring
 
 The work has four phases. Phases 1–3 happen once per refactoring effort; phase 4 repeats for each row of the plan.
 
@@ -13,13 +25,6 @@ The work has four phases. Phases 1–3 happen once per refactoring effort; phase
 2. **Pin** → make sure the tests assert the behaviour the plan will touch
 3. **Baseline** → record what the quality gate reports on the clean tree
 4. **Refactor** → one row per turn, gate after every change
-
-If the user asks for a small, local refactoring of code they've just pointed at, phases 1–3 can be a sentence each: name the root cause, confirm the relevant tests exist and are green, make the change, run the tests. Use the full process for anything bigger, and always for unattended runs.
-
-## Working Modes
-
-- **Interactive** (a person is present): stop after each row so they can review the diff. They commit.
-- **Unattended** (scheduled or headless run, nobody to ask): follow the unattended rules in phase 4. Never start phase 4 unattended unless `REFACTOR.md` has been reviewed by a person and committed, and the baseline is tagged.
 
 ## Phase 1: Diagnose
 
@@ -72,16 +77,16 @@ For each row of `REFACTOR.md`, in order:
 3. If the gate fails, fix *your change*, never the tests or the baseline, and run it again.
 4. Check your own diff against the row: did anything outside the row change? Did you introduce any of the agent-written smells in `references/smells.md`?
 5. Then, by mode:
-   - **Interactive:** stop and show the diff and gate output. If the gate can't be made green, stop and explain why.
+   - **With a person present:** stop and show the diff and gate output. If the gate can't be made green, stop and explain why.
    - **Unattended:**
      - Gate passes → commit with the message `Refactor #<row>: <technique> in <file>`, then go to the next row.
      - Gate still fails after three attempts, or the diff has outgrown one screen → `git reset --hard HEAD` and `git clean -fd` on the source directory, append the row number, the last gate output and your explanation to `BLOCKED.md`, commit `BLOCKED.md` on its own, and skip every row that builds on this one.
      - Stop after the last row, or after two consecutive blocked rows.
 
-Rules that hold in both modes:
+Rules for planned refactoring, with or without a person present:
 
 - Preserve behaviour: same inputs, same outputs, including the bugs listed in the plan. Don't fix them, even by accident (a tighter bounds check can "fix" a pinned bug and fail the gate).
-- Never edit, add or delete anything under `tests/`, and never edit `REFACTOR-baseline.json` or move the tag. Rows that need test changes are for a person to do interactively.
+- Never edit, add or delete anything under `tests/`, and never edit `REFACTOR-baseline.json` or move the tag. A row that needs a test change is for the user to decide; unattended runs skip it.
 - Don't add imports of new packages or change dependencies.
 - Report anything you notice outside the current row (in the reply, or as a note under the row in `REFACTOR.md` when unattended) instead of fixing it.
 
