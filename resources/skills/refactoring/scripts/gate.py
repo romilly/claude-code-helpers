@@ -18,6 +18,8 @@ The functions can also be imported or pasted into a notebook: call
 record_baseline() or check() directly.
 """
 
+from __future__ import annotations
+
 import json
 import re
 import subprocess
@@ -31,7 +33,8 @@ TESTS_DIR = "tests"
 
 
 def run(*args: str) -> subprocess.CompletedProcess[str]:
-    return subprocess.run([sys.executable, "-m", *args], capture_output=True, text=True)
+    return subprocess.run([sys.executable, "-m", *args], capture_output=True, text=True,
+                          check=False)
 
 
 def source_dirs() -> list[str]:
@@ -73,7 +76,7 @@ def pytest_result() -> tuple[bool, int, str]:
 
 
 def git(*args: str) -> str:
-    result = subprocess.run(["git", *args], capture_output=True, text=True)
+    result = subprocess.run(["git", *args], capture_output=True, text=True, check=False)
     if result.returncode != 0:
         raise RuntimeError(f"git {' '.join(args)} failed:\n{result.stderr}")
     return result.stdout
