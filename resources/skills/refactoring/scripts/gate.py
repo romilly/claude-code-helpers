@@ -21,7 +21,9 @@ record_baseline() or check() directly.
 from __future__ import annotations
 
 import json
+import os
 import re
+import shutil
 import subprocess
 import sys
 from collections import Counter
@@ -32,9 +34,27 @@ BASELINE_TAG = "refactor-baseline"
 TESTS_DIR = "tests"
 
 
-def run(*args: str) -> subprocess.CompletedProcess[str]:
+SKIP_DIRS = {".git", "venv", ".venv", "node_modules"}
+
+
+def run(*args: str, fresh_bytecode: bool = False) -> subprocess.CompletedProcess[str]:
+    env = dict(os.environ)
+    if fresh_bytecode:
+        # Python trusts a .pyc whose source has the same size and mtime, so a quick,
+        # same-size edit could otherwise run the old code. Clear the project's caches
+        # and don't write new ones; installed libraries keep theirs.
+        clear_project_bytecode()
+        env["PYTHONDONTWRITEBYTECODE"] = "1"
     return subprocess.run([sys.executable, "-m", *args], capture_output=True, text=True,
-                          check=False)
+                          check=False, env=env)
+
+
+def clear_project_bytecode() -> None:
+    for dirpath, dirnames, _ in os.walk("."):
+        dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
+        if "__pycache__" in dirnames:
+            shutil.rmtree(Path(dirpath) / "__pycache__")
+            dirnames.remove("__pycache__")
 
 
 def source_dirs() -> list[str]:
@@ -68,7 +88,7 @@ def pyright_issues() -> list[str]:
 
 
 def pytest_result() -> tuple[bool, int, str]:
-    result = run("pytest", "-q", "-p", "no:cacheprovider")
+    result = run("pytest", "-q", "-p", "no:cacheprovider", fresh_bytecode=True)
     match = re.search(r"(\d+) passed", result.stdout)
     passed = int(match.group(1)) if match else 0
     summary = result.stdout.strip().splitlines()[-1] if result.stdout.strip() else result.stderr

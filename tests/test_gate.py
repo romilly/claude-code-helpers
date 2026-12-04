@@ -5,6 +5,7 @@ baseline, makes a change, and checks the gate's verdict.
 """
 
 import importlib.util
+import os
 import subprocess
 from pathlib import Path
 from types import ModuleType
@@ -114,7 +115,12 @@ def grade(score: int) -> str:
 
 
 def test_behaviour_change_fails(project: Path, capsys: pytest.CaptureFixture[str]) -> None:
-    write("src/demo/calc.py", ORIGINAL_CODE.replace('return "C"', 'return "B"'))
+    # Same size and same mtime as the original, so Python's bytecode cache from the
+    # baseline run would look valid. The gate must still run the new code.
+    calc = Path("src/demo/calc.py")
+    before = calc.stat()
+    write(str(calc), ORIGINAL_CODE.replace('return "C"', 'return "B"'))
+    os.utime(calc, ns=(before.st_atime_ns, before.st_mtime_ns))
     assert not gate.check()
     assert_that(capsys.readouterr().out, contains_string("Tests fail"))
 
