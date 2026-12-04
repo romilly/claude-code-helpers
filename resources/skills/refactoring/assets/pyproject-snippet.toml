@@ -1,0 +1,16 @@
+# Add to pyproject.toml for refactoring work. Merge with any existing [tool.ruff] settings.
+
+[tool.ruff.lint]
+# C901 complexity, PLR refactoring hints (long functions, magic values, too many
+# branches/arguments), SIM simplifiable code, BLE blind except, F pyflakes.
+extend-select = ["C901", "PLR", "SIM", "BLE", "F"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 5   # strict on purpose: surfaces functions worth simplifying
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["PLR2004"]   # magic values are fine in test expectations
+
+[tool.coverage.run]
+branch = true
+source = ["src"]
