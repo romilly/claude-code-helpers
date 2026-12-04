@@ -135,3 +135,6 @@ test/test/data/generated
 
 Link.md
 
+
+# claude.ai skill sync output, when ~/.claude/skills links here
+resources/skills/synced/
