@@ -1,0 +1,20 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "ollama/qwen3.6:35b-200k",
+  "providers": {
+    "ollama": {
+      "settings": {
+        "baseURL": "http://host.docker.internal:11434/v1"
+      }
+    }
+  },
+  "instructions": ["~/.config/opencode/unattended.md"],
+  "permissions": [
+    { "action": "*", "resource": "*", "effect": "allow" },
+    { "action": "shell", "resource": "git push *", "effect": "deny" },
+    { "action": "shell", "resource": "git remote *", "effect": "deny" },
+    { "action": "shell", "resource": "git tag *", "effect": "deny" },
+    { "action": "shell", "resource": "git config *", "effect": "deny" },
+    { "action": "shell", "resource": "gh *", "effect": "deny" }
+  ]
+}
