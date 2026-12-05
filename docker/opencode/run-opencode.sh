@@ -37,10 +37,10 @@ if ! git -C "$PROJECT" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
 fi
 
 if [[ "${REBUILD:-0}" == 1 ]]; then
-    docker build --no-cache --build-arg UID="$(id -u)" --build-arg GID="$(id -g)" \
+    docker build --no-cache --build-arg UID="$(id -u)" --build-arg GID="$(id -g "$(id -un)")" \
         -t "$IMAGE" "$HERE"
 elif ! docker image inspect "$IMAGE" >/dev/null 2>&1; then
-    docker build --build-arg UID="$(id -u)" --build-arg GID="$(id -g)" -t "$IMAGE" "$HERE"
+    docker build --build-arg UID="$(id -u)" --build-arg GID="$(id -g "$(id -un)")" -t "$IMAGE" "$HERE"
 fi
 
 # A different model means a copy of the config with that model in it.
