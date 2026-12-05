@@ -75,7 +75,8 @@ Projects using it need `pytest`, `ruff` and `pyright` in their venv, plus `cover
 
 ## Running OpenCode in Docker
 
-`docker/opencode/` runs [OpenCode](https://opencode.ai) in a container against one project, using a local Ollama model and the same `CLAUDE.md` and skills. See its README.
+The container setup for running OpenCode with these instructions and skills is in
+[opencode-tests](https://github.com/romilly/opencode-tests), under `docker/opencode/`.
 
 ## Development
 
