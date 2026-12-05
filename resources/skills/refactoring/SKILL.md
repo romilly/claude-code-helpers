@@ -7,13 +7,15 @@ description: Python refactoring — the refactor step of a TDD cycle, or a plann
 
 Refactoring is green-to-green: the code's structure changes, its behaviour doesn't. Never mix refactoring with new behaviour or bug fixes.
 
+Refactor only when the tests are green and there are no known bugs. In TDD those are the same condition: a known bug is a failing test that hasn't been written yet. If you find a bug, stop refactoring and fix it first, with a failing test (the bug fix process in the global CLAUDE.md), then come back to the refactoring.
+
 ## Which Kind of Refactoring?
 
 Decide this first, because the rules differ.
 
 1. **The refactor step of a TDD cycle** (the usual case in an interactive session). A test has just gone green, and you and the user look at how to improve the test or the code. Discuss the options with the user, apply what they choose, and run the tests. Test code may be refactored too, as long as each test still asserts the same behaviour and everything stays green. No plan file, no baseline, no gate. Use `references/techniques.md` and `references/smells.md` for ideas, and "Choosing Between Options" below to compare them.
 2. **Planned refactoring with a person present.** The user wants a larger clean-up of existing code. Follow phases 1–4 below. From phase 3 onwards the tests are the fixed reference: don't change them, and stop after each row so the user can review the diff. If a row needs a test change, say so and let the user decide.
-3. **Unattended refactoring** (scheduled or headless run, nobody to ask). Always planned. Follow phases 1–4 strictly, including the unattended rules in phase 4. Never start phase 4 unless `REFACTOR.md` has been reviewed by a person and committed, and the baseline is tagged. Tests are never touched.
+3. **Unattended refactoring** (scheduled or headless run, nobody to ask). Always planned. Follow phases 1–4 strictly, including the unattended rules in phase 4. Never start phase 4 unless `REFACTOR.md` has been reviewed by a person and committed, its Known Bugs section has none outstanding, and the baseline is tagged. Tests are never touched.
 
 If you're unsure which applies, and a person is present, ask. If nobody is present, it's the third kind.
 
@@ -40,7 +42,7 @@ Touching code without a named root cause tends to produce false-start simplifica
    - One row per refactoring, small enough that its diff fits on one screen.
    - Exact file paths and current line ranges. Report only what you can point to.
    - The technique, by name and section number from `references/techniques.md`.
-   - Put anything that behaves incorrectly in the **Bugs** section with a way to trigger it, not in the refactoring table. If it's both a smell and a bug, it's a bug.
+   - Anything that behaves incorrectly is a bug, not a smell: list it under **Known Bugs** with a way to trigger it, not in the refactoring table. If it's both a smell and a bug, it's a bug. Each one must be fixed, failing test first, and committed before phase 3; the person reviewing the plan decides how.
    - Mark rows that need a test or a public interface (signature, CLI option, message, exit code) to change. Those rows are interactive-only.
    - Order rows from smallest to largest. Say when a row builds on an earlier one.
 5. Stop. Don't start refactoring. Summarise how many rows and bugs you found.
@@ -53,9 +55,9 @@ Coverage shows which lines run, not which results are checked.
 
 1. Run `coverage run -m pytest` and `coverage report -m` (branch coverage on). Below about 85% for the code in the plan, improve the tests before refactoring.
 2. For each row, open the tests that cover its code and check that they assert results, including error and edge cases (empty input, zero, negative or out-of-range values, malformed files).
-3. Where a case isn't asserted, add a **characterization test** that pins what the code does today, right or wrong. Comment it as such when it pins a bug from the Bugs section.
+3. Where a case isn't asserted, add a **characterization test** that pins what the code does today. If what it does today is wrong, that's a bug: add it to Known Bugs and fix it, failing test first, before going on.
 4. Optionally run `mutmut` on the modules in the plan; surviving mutants show code the tests don't really pin.
-5. Commit the tests. From here on they are the fixed reference.
+5. Commit the tests. From here on they are the fixed reference. Don't record the baseline until every known bug is fixed and the tests are green.
 
 ## Phase 3: Record the Baseline
 
@@ -82,10 +84,11 @@ For each row of `REFACTOR.md`, in order:
      - Gate passes → commit with the message `Refactor #<row>: <technique> in <file>`, then go to the next row.
      - Gate still fails after three attempts, or the diff has outgrown one screen → `git reset --hard HEAD` and `git clean -fd` on the source directory, append the row number, the last gate output and your explanation to `BLOCKED.md`, commit `BLOCKED.md` on its own, and skip every row that builds on this one.
      - Stop after the last row, or after two consecutive blocked rows.
+     - If you find a bug, don't fix it and don't carry on: the plan assumed there were none. Write the bug and how to trigger it to `BLOCKED.md`, commit `BLOCKED.md` on its own, and stop.
 
 Rules for planned refactoring, with or without a person present:
 
-- Preserve behaviour: same inputs, same outputs, including the bugs listed in the plan. Don't fix them, even by accident (a tighter bounds check can "fix" a pinned bug and fail the gate).
+- Preserve behaviour: same inputs, same outputs. If you discover a bug while refactoring, don't fix it inside a row. With a person present, stop and tell them, so it can be fixed test first before the refactoring resumes; unattended, follow the rule above.
 - Never edit, add or delete anything under `tests/`, and never edit `REFACTOR-baseline.json` or move the tag. A row that needs a test change is for the user to decide; unattended runs skip it.
 - Don't add imports of new packages or change dependencies.
 - Report anything you notice outside the current row (in the reply, or as a note under the row in `REFACTOR.md` when unattended) instead of fixing it.
