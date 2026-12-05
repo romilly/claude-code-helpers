@@ -61,7 +61,7 @@ The skill combines a catalogue of Python refactorings with a workflow adapted fr
 Python's [How to Refactor Python Code With an AI Agent](https://realpython.com/ai-refactor-python/):
 
 1. **Diagnose** the code and write a plan, `REFACTOR.md`, for a person to review.
-2. **Pin** the behaviour the plan touches with characterization tests.
+2. **Pin** the behaviour the plan touches with characterization tests. Any bug found on the way is fixed first, failing test first: refactoring starts only when the tests are green and there are no known bugs.
 3. **Record a baseline** with `scripts/gate.py baseline`, commit it and tag it `refactor-baseline`.
 4. **Apply one row at a time**, running `scripts/gate.py check` after each.
 

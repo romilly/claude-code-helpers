@@ -16,13 +16,13 @@ Mode is `any` (safe unattended) or `interactive` (needs a test or public interfa
 
 1. Root cause, evidence (tool output or what the code does), and the exact change intended, e.g. "Replace lines 15–18 with `return _create_database(db_path)`; the first guard stays."
 
-## Bugs
+## Known Bugs
 
-Not to be fixed during refactoring. Each is pinned by a characterization test.
+There must be none outstanding when refactoring starts. List each bug found during diagnosis here with a way to trigger it, then fix it (failing test first) and commit before the baseline is recorded. Record the commit that fixed it.
 
-| # | File | Lines | Trigger | Current behaviour | Pinning test |
-| --- | --- | --- | --- | --- | --- |
-| B1 | | | | | |
+| # | File | Lines | Trigger | Fixed in |
+| --- | --- | --- | --- | --- |
+| B1 | | | | |
 
 ## Out of Scope
 
