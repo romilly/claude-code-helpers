@@ -12,7 +12,7 @@ Name the smell in the plan, but describe the root cause in the note (see "Diagno
 | Parallel hierarchies | Two type families for the same concepts, with translation between them | 8 |
 | `object` / `Any` parameters | A loose type because several types arrive | 6 |
 | Primitive obsession | Strings, ints or dicts standing in for a domain concept | 7, Replace Primitive with Object |
-| Complex condition | A boolean expression you have to read twice | 2, 5 |
+| Complex condition | A boolean expression you have to read twice, or one that shows how a decision is made instead of naming what it decides | 2, 5 |
 | Nested conditionals | `if` inside `if` inside `if` | Replace Nested Conditional with Guard Clauses |
 | Repeated conditionals | The same `if`/`elif` chain in several places | 1, 11 |
 | Long function | Validation, calculation and formatting in one body | Extract Function |

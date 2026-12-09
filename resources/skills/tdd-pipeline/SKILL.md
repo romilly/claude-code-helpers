@@ -109,8 +109,11 @@ Take the first unchecked test in `PLAN.md`. Stop the pipeline whenever
    the commit hash and the output of `git show --stat HEAD`; give `spec-reviewer` the
    test's line from `PLAN.md` as well. Write both sets of findings to
    `.pipeline/REVIEW.md`, under separate headings.
-5. **Refactor (with the user).** Show the user `REVIEW.md` and any refactoring of the
-   test or code you would suggest yourself. If the user chooses changes, start
+5. **Refactor (with the user).** First read the code and tests this cycle changed
+   against the `refactoring` skill's `references/smells.md`, and add each smell you
+   find, with its technique, to `REVIEW.md` as a suggestion of your own. The reviewers
+   don't do this: hex-reviewer checks architecture and test value, spec-reviewer
+   checks scope. Then show the user `REVIEW.md`. If the user chooses changes, start
    `tdd-refactorer` with `REVIEW.md` and the user's choices, then run the checks (and
    the patch comparison in step 2 unless the user chose a test refactoring) and commit
    with a `Refactor:` message. If the user chooses none, go on.
