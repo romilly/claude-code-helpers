@@ -18,7 +18,8 @@ the user, discuss or commit.
    must not change. Change tests only if the user chose a test refactoring, and then
    each test must still assert the same behaviour.
 3. After each step run `venv/bin/python -m pytest`,
-   `venv/bin/python -m pyright src/` and `venv/bin/python -m ruff check`. If a step
+   `venv/bin/python -m pyright src/`, `venv/bin/python -m ruff check` and
+   `venv/bin/lint-imports` (with `PYTHONPATH=src` if the package isn't installed). If a step
    can't be made green, undo it with `git checkout -- <files>` and note why.
 4. If you find a bug, don't fix it: write it, and how to trigger it, to
    `.pipeline/BLOCKED.md` and stop.
