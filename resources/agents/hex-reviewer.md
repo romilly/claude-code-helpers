@@ -29,6 +29,12 @@ Check the changed files, and the code they touch, against:
 
 Also report a bug if you see one, with the input that triggers it.
 
+Read `.pipeline/PLAN.md` before reviewing. It records decisions the owner has made
+and items deliberately deferred. Don't report something the plan records as decided
+or deferred. If you think a recorded decision is wrong, say so once, in a separate
+finding labelled as disagreeing with that decision, and give evidence the plan
+doesn't already account for.
+
 Report only issues that affect correctness, architecture or test value. Skip style,
 naming and formatting. If there are none, say so; don't invent findings. At most ten
 findings, each as: `file:line`, what is wrong, which rule, and the smallest fix.

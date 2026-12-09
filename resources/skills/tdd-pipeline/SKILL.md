@@ -106,9 +106,11 @@ Take the first unchecked test in `PLAN.md`. Stop the pipeline whenever
 3. **Commit** the test and the implementation together, with a message naming the
    test. Tick it in `PLAN.md`.
 4. **Review.** Start `hex-reviewer` and `spec-reviewer` together, in parallel. Give both
-   the commit hash and the output of `git show --stat HEAD`; give `spec-reviewer` the
-   test's line from `PLAN.md` as well. Write both sets of findings to
-   `.pipeline/REVIEW.md`, under separate headings.
+   the commit hash, the output of `git show --stat HEAD`, the path to `PLAN.md`, and
+   the production diff itself (neither reviewer has a shell, so neither can run
+   `git show`); give `spec-reviewer` the test's line from `PLAN.md` as well. Don't
+   point the reviewers at other skills: their own definitions say what to check.
+   Write both sets of findings to `.pipeline/REVIEW.md`, under separate headings.
 5. **Refactor (with the user).** First read the code and tests this cycle changed
    against the `refactoring` skill's `references/smells.md`, and add each smell you
    find, with its technique, to `REVIEW.md` as a suggestion of your own. The reviewers
