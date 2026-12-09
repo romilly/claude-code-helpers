@@ -110,9 +110,11 @@ class PostgresConversationRepository(ConversationRepository):
 Database URLs never appear in code. `.env` holds one URL per environment, under different keys: the production database and a dedicated test database that tests may truncate and drop.
 
 ```
-DATABASE_URL=postgresql:///myapp
-TEST_DATABASE_URL=postgresql:///myapp_test
+DATABASE_URL=postgresql://app_user:secret@db.example.com:5432/myapp
+TEST_DATABASE_URL=postgresql://app_user:secret@localhost:5432/myapp_test
 ```
+
+Each URL names the host, port, user and password in full. Don't use the socket shortcut (`postgresql:///myapp`): it hides who connects and how, and it stops working the moment the database moves off the local machine. `.env` is never committed.
 
 Code passes the *name of the key*, never the URL. A small `connect(url_key)` function in the adapters reads `.env` with `python-dotenv` and returns a connection; the repository keeps taking a connection. Production code calls `connect("DATABASE_URL")`, tests call `connect("TEST_DATABASE_URL")`, so the key is the only thing that differs. Don't write a separate test for reading the environment: every adapter test exercises it.
 
