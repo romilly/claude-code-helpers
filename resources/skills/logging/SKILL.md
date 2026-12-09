@@ -128,16 +128,19 @@ service = MyService(logger=logger)
 Use PyHamcrest `has_item` to assert specific log messages without being brittle about the full list.
 
 ```python
-from hamcrest import assert_that, has_item
-from adapters.fake_logger import FakeLogger
+from hamcrest import assert_that, equal_to, has_item
+from tests.adapters.fake_logger import FakeLogger
 
 
 def test_logs_warning_when_something_fails() -> None:
     logger = FakeLogger()
     service = MyService(logger=logger)
     service.do_risky_thing()
-    assert_that(logger.messages, has_item(("warning", "Something went wrong")))
+    expected: tuple[str, str] = ("warning", "Something went wrong")
+    assert_that(logger.messages, has_item(equal_to(expected)))
 ```
+
+Under strict pyright, `has_item(("warning", "..."))` fails: the bare tuple is inferred as a tuple of literal types, so the matcher's type doesn't match `list[tuple[str, str]]`. Wrapping the expected value in `equal_to` fixes it; typing the tuple alone is not enough.
 
 ## Key principles
 
