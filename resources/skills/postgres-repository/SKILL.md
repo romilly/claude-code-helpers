@@ -134,6 +134,38 @@ def connect(url_key: str) -> Connection:
 
 Tests must never fall back to the production key: a test run would then truncate real data.
 
+## Connection Lifetime
+
+Production code opens one connection and keeps it for as long as the work lasts: don't connect per call. The composition root opened the connection, so an object there owns it and closes it. The repository adapters keep taking a connection and never close it themselves.
+
+```python
+class SearchSession:
+    def __init__(self, connection: Connection, searcher: VaultSearcher) -> None:
+        self._connection = connection
+        self._searcher = searcher
+
+    def search(self, word: str) -> list[str]:
+        return self._searcher.search(word)
+
+    def close(self) -> None:
+        self._connection.close()
+
+    def __enter__(self) -> Self:
+        return self
+
+    def __exit__(self, *exc: object) -> None:
+        self.close()
+
+
+def open_session(vault_path: Path, url_key: str = "DATABASE_URL") -> SearchSession:
+    connection = connect(url_key)
+    return SearchSession(connection, VaultSearcher(..., PostgresNoteIndex(connection)))
+```
+
+A long-running program calls `open_session()` once, uses the session for many calls, and calls `close()` at shutdown; a script uses `with open_session(...) as session:`. An unclosed connection that has run a query without committing holds a lock on the table, which blocks TRUNCATE, DROP and ALTER from any other connection.
+
+Test it end to end: after `close()` (or the end of the `with` block), a separate connection sets `lock_timeout = '2s'` and takes `LOCK TABLE ... IN ACCESS EXCLUSIVE MODE`, then rolls back. The lock times out if the session is still holding its connection.
+
 ## Contract Tests
 
 Contract tests verify the adapter against the port's behavioural contract. They subclass a shared abstract test class that defines the expected behaviour.
