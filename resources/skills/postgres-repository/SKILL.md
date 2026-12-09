@@ -107,14 +107,30 @@ class PostgresConversationRepository(ConversationRepository):
 
 ## Configuration
 
-Use a single `DATABASE_URL` environment variable loaded via `python-dotenv` and a `Config` dataclass. Do not create separate test-specific env vars like `TEST_DATABASE_URL` — tests use the same `load_config()` as production code, reading from `.env`.
+Database URLs never appear in code. `.env` holds one URL per environment, under different keys: the production database and a dedicated test database that tests may truncate and drop.
+
+```
+DATABASE_URL=postgresql:///myapp
+TEST_DATABASE_URL=postgresql:///myapp_test
+```
+
+Code passes the *name of the key*, never the URL. A small `connect(url_key)` function in the adapters reads `.env` with `python-dotenv` and returns a connection; the repository keeps taking a connection. Production code calls `connect("DATABASE_URL")`, tests call `connect("TEST_DATABASE_URL")`, so the key is the only thing that differs. Don't write a separate test for reading the environment: every adapter test exercises it.
 
 ```python
-from eustace.adapters.config import load_config
+import os
 
-config = load_config()
-conn = psycopg.connect(config.database_url)
+import psycopg
+from dotenv import load_dotenv
+
+type Connection = psycopg.Connection[tuple[object, ...]]
+
+
+def connect(url_key: str) -> Connection:
+    load_dotenv()
+    return psycopg.connect(os.environ[url_key])
 ```
+
+Tests must never fall back to the production key: a test run would then truncate real data.
 
 ## Contract Tests
 
@@ -125,15 +141,15 @@ import psycopg
 import pytest
 from collections.abc import Generator
 
-from eustace.adapters.config import load_config
-from eustace.adapters.postgres_repository import PostgresConversationRepository, create_schema
+from eustace.adapters.postgres_repository import PostgresConversationRepository, connect, create_schema
+
+TEST_URL_KEY = "TEST_DATABASE_URL"
 
 @pytest.mark.postgres
 class TestPostgresRepository(ConversationRepositoryContract):
     @pytest.fixture(autouse=True)
     def _setup_db(self) -> Generator[None]:
-        config = load_config()
-        self._conn = psycopg.connect(config.database_url)
+        self._conn = connect(TEST_URL_KEY)
         create_schema(self._conn)
         self._conn.execute("TRUNCATE messages, conversations CASCADE")
         self._conn.commit()
@@ -152,7 +168,7 @@ The pattern is: connect, setup, `yield`, `self._conn.close()`. The return type i
 
 ### Never Skip Tests
 
-When the database is unavailable, tests must fail loudly — not skip silently. A `KeyError` from `os.environ["DATABASE_URL"]` or a connection error from psycopg is the signal to set up the database. Never use `pytest.skip()` to hide missing infrastructure.
+When the database is unavailable, tests must fail loudly — not skip silently. A `KeyError` from `os.environ["TEST_DATABASE_URL"]` or a connection error from psycopg is the signal to set up the database. Never use `pytest.skip()` to hide missing infrastructure.
 
 ## pytest Markers
 
