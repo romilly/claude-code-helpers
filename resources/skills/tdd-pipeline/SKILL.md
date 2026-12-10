@@ -51,6 +51,22 @@ contains `.pipeline/` before you start.
    - **B**oundaries: transitions in both directions (empty to not-empty and back).
    - **I**nterface: what the tests reveal the port needs; don't design it up front.
    - **E**xceptions: error cases last, and that the object still works afterwards.
+     Besides the errors you can predict, plan for the ones you can't. An unexpected
+     exception must never stop a run with nothing in the log. Tell two kinds apart:
+     - **A failure that affects one item** (one file, record or request): a
+       **catch-all** around each item logs as much as it can (which item, the
+       exception's type and message, the traceback) and carries on with the next.
+     - **A disaster** that dooms every later item (database gone, disk full): it must
+       end the run, not fail every remaining item one by one. Declare a disaster type
+       in the ports (e.g. `RunAborted`), have adapters translate infrastructure
+       failures into it, and have per-item catch-alls re-raise it. As a safety net
+       for disasters nobody classified, stop after a set number of items fail in a
+       row (a named constant), saying so in the log.
+     Every entry point (script `main`, request handler) catches whatever is left, logs
+     it with its traceback and exits non-zero. Catch `Exception`, never
+     `BaseException`, so Ctrl-C still works. Put the per-item loop in the application
+     service, behind ports, so a fake can raise there: test catch-alls with fakes
+     only, never with real inputs engineered to fail in ways you don't expect.
    - **S**imple: simple scenarios, simple solutions, throughout.
 5. **Order the list so every test fails first.** Walk it top to bottom asking: "Given
    only the minimal code to pass the tests above, will this test fail?" If not, move
