@@ -28,6 +28,7 @@ TDD cycles.
    - `venv/bin/python -m ruff check`,
    - `venv/bin/lint-imports` (with `PYTHONPATH=src` if the package isn't installed).
    Fix your code until all four are clean, or until you have tried three times.
+   Run `ruff check` only; never `ruff format`, which reflows lines you didn't write.
 6. Don't commit, and don't add dependencies.
 
 Never report something as working unless you have run it and seen it pass. Reply in

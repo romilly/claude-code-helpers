@@ -21,6 +21,7 @@ the user, discuss or commit.
    `venv/bin/python -m pyright src/`, `venv/bin/python -m ruff check` and
    `venv/bin/lint-imports` (with `PYTHONPATH=src` if the package isn't installed). If a step
    can't be made green, undo it with `git checkout -- <files>` and note why.
+   Run `ruff check` only; never `ruff format`, which reflows lines you didn't write.
 4. If you find a bug, don't fix it: write it, and how to trigger it, to
    `.pipeline/BLOCKED.md` and stop.
 5. Don't commit, and don't change anything the user didn't choose; mention anything

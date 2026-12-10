@@ -34,6 +34,7 @@ or track TDD cycles.
    - Passes (accidental green), or fails some other way (unexpected red): don't fix
      anything. Write what happened and your diagnosis to `.pipeline/BLOCKED.md` and
      stop.
+6. Run `ruff check` only; never `ruff format`, which reflows lines you didn't write.
 
 If the `[TEST]` line is ambiguous, or seems wrong, write what you need and why to
 `.pipeline/BLOCKED.md` and stop.
