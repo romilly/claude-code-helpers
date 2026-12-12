@@ -18,6 +18,7 @@ hasn't yet been compared formally with a single session on the same tasks.
 
 - [Two Minute Tutorial](https://romilly.github.io/claude-code-helpers/two-minute-tutorial.html)
 - [Five Minute Tutorial](https://romilly.github.io/claude-code-helpers/five-minute-tutorial.html)
+- [Run the TDD pipeline](https://romilly.github.io/claude-code-helpers/how-to/run-the-tdd-pipeline.html)
 
 ## Install
 
