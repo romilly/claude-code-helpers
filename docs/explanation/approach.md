@@ -1,7 +1,9 @@
 # The approach
 
 These instructions encode one way of developing software with Claude Code. It follows much of
-the process in *Growing Object-Oriented Software, Guided by Tests* (GOOS), adapted for Python.
+the process in Steve Freeman and Nat Pryce's
+[*Growing Object-Oriented Software, Guided by Tests*](https://www.amazon.co.uk/Growing-Object-Oriented-Software-Guided-Signature/dp/0321503627)
+(GOOS), adapted for Python.
 
 ## Test first, always
 
@@ -26,6 +28,11 @@ A new project starts as a walking skeleton: the thinnest end-to-end slice, with 
 returning fixed results, built from a use case written in Alistair Cockburn's style. It
 proves the architecture before any real functionality depends on it.
 
+Cockburn's recent books cover both ideas:
+[*Hexagonal Architecture Explained*](https://www.amazon.co.uk/s?k=9798998586200) (with Juan
+Manuel Garrido de Paz), [*The Mini-Book on Use Cases*](https://www.amazon.co.uk/s?k=9798998586231)
+and [*Unifying User Stories, Use Cases, and Story Maps*](https://www.amazon.co.uk/s?k=9798998586255).
+
 ## Strict types and expressive tests
 
 pyright in strict mode catches a whole class of mistakes before the tests run, and it means
@@ -35,10 +42,14 @@ about behaviour, and give failure messages that say what was wrong.
 ## The human stays in the loop
 
 In an interactive session, Claude discusses each refactoring with you before making it. The
-[TDD pipeline](tdd-pipeline-design.md) hands the mechanical stages to subagents, but you
-still agree the plan and choose the refactorings. The
 [refactoring gate](refactoring-design.md) is what makes unattended work safe to review
 afterwards.
+
+The [TDD pipeline](tdd-pipeline-design.md) hands the mechanical stages to subagents, but you
+still agree the plan and choose the refactorings, and it stops and shows you whenever
+something unexpected happens:
+
+![Flow of the TDD pipeline](../images/tdd-pipeline-flow.svg)
 
 ---
 

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 780" width="660" height="780" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <title>TDD pipeline flow: plan with you, then for each test red, green, commit, review and refactor, stopping when a check fails</title>
+  <defs>
+    <marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555"/>
+    </marker>
+  </defs>
+  <rect width="660" height="780" fill="#ffffff"/>
+
+  <!-- process boxes -->
+  <g fill="#eef4fb" stroke="#3b6ea5">
+    <rect x="170" y="86" width="300" height="36" rx="8"/>
+    <rect x="170" y="144" width="300" height="44" rx="8"/>
+    <rect x="170" y="296" width="300" height="44" rx="8"/>
+    <rect x="170" y="448" width="300" height="36" rx="8"/>
+    <rect x="170" y="502" width="300" height="44" rx="8"/>
+  </g>
+  <!-- steps with you -->
+  <g fill="#fbf1e6" stroke="#b5702a">
+    <rect x="170" y="20" width="300" height="44" rx="8"/>
+    <rect x="170" y="564" width="300" height="44" rx="8"/>
+  </g>
+  <rect x="170" y="716" width="300" height="44" rx="8" fill="#eef4fb" stroke="#3b6ea5"/>
+  <!-- decisions -->
+  <g fill="#f4f4f4" stroke="#777">
+    <polygon points="320,206 420,240 320,274 220,240"/>
+    <polygon points="320,358 420,392 320,426 220,392"/>
+    <polygon points="320,626 420,660 320,694 220,660"/>
+  </g>
+  <!-- stops -->
+  <g fill="#fdecec" stroke="#b33">
+    <rect x="500" y="218" width="150" height="44" rx="8"/>
+    <rect x="500" y="370" width="150" height="44" rx="8"/>
+  </g>
+
+  <g text-anchor="middle" fill="#222">
+    <text x="320" y="38">Agree use case, seams, test list</text>
+    <text x="320" y="55">and import contract with you</text>
+    <text x="320" y="109">Take the next test from PLAN.md</text>
+    <text x="320" y="162">Red: test writer writes one</text>
+    <text x="320" y="179">failing test and predicts the failure</text>
+    <text x="320" y="245">Fails as predicted?</text>
+    <text x="320" y="314">Green: implementer makes it pass</text>
+    <text x="320" y="331">without touching the test</text>
+    <text x="320" y="390">Checks pass?</text>
+    <text x="320" y="406" font-size="11">(one retry)</text>
+    <text x="320" y="471">Commit the test and the code</text>
+    <text x="320" y="520">Review: hex-reviewer and</text>
+    <text x="320" y="537">spec-reviewer, in parallel</text>
+    <text x="320" y="582">Refactor: you choose, the</text>
+    <text x="320" y="599">refactorer applies, commit</text>
+    <text x="320" y="665">More tests?</text>
+    <text x="320" y="734">Spec review of the whole feature,</text>
+    <text x="320" y="751">then report the commits</text>
+    <text x="575" y="236">Stop and show you</text>
+    <text x="575" y="253">test and prediction</text>
+    <text x="575" y="388">Write BLOCKED.md</text>
+    <text x="575" y="405">and stop</text>
+  </g>
+
+  <g stroke="#555" stroke-width="1.5" fill="none" marker-end="url(#f)">
+    <line x1="320" y1="64" x2="320" y2="84"/>
+    <line x1="320" y1="122" x2="320" y2="142"/>
+    <line x1="320" y1="188" x2="320" y2="204"/>
+    <line x1="320" y1="274" x2="320" y2="294"/>
+    <line x1="420" y1="240" x2="498" y2="240"/>
+    <line x1="320" y1="340" x2="320" y2="356"/>
+    <line x1="320" y1="426" x2="320" y2="446"/>
+    <line x1="420" y1="392" x2="498" y2="392"/>
+    <line x1="320" y1="484" x2="320" y2="500"/>
+    <line x1="320" y1="546" x2="320" y2="562"/>
+    <line x1="320" y1="608" x2="320" y2="624"/>
+    <line x1="320" y1="694" x2="320" y2="714"/>
+    <polyline points="220,660 110,660 110,104 168,104"/>
+  </g>
+
+  <g fill="#555" font-size="11">
+    <text x="328" y="289">yes</text>
+    <text x="440" y="234">no</text>
+    <text x="328" y="441">yes</text>
+    <text x="440" y="386">no</text>
+    <text x="328" y="709">no</text>
+    <text x="150" y="654">yes</text>
+  </g>
+  <text x="20" y="775" fill="#666" font-size="11">Orange: done with you · red: the pipeline stops and shows you why</text>
+</svg>

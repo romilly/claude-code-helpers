@@ -12,7 +12,11 @@ These instructions build on other people's ideas and work.
   [PyHamcrest](https://github.com/hamcrest/PyHamcrest): the testing style and the
   `matchers` skill.
 - **Alistair Cockburn**: hexagonal architecture (ports and adapters), the walking skeleton,
-  and the use case format in the `hexagonal` skill.
+  and the use case format in the `hexagonal` skill. His recent books are
+  [*Hexagonal Architecture Explained*](https://www.amazon.co.uk/s?k=9798998586200) (with Juan
+  Manuel Garrido de Paz),
+  [*The Mini-Book on Use Cases*](https://www.amazon.co.uk/s?k=9798998586231) and
+  [*Unifying User Stories, Use Cases, and Story Maps*](https://www.amazon.co.uk/s?k=9798998586255).
 - **Martin Fowler**, [*Refactoring*](https://refactoring.com/catalog/): the catalogue that
   `references/smells.md` in the `refactoring` skill points to.
 - **Michael Feathers**, *Working Effectively with Legacy Code*: characterization tests,
@@ -22,6 +26,11 @@ These instructions build on other people's ideas and work.
 - **Kent Beck**: test-driven development, and the Canon TDD that the pipeline's test list
   follows.
 - **James Grenning**: the ZOMBIES checklist used in the pipeline's planning.
+
+## People
+
+- **Joe Walnes**, who introduced me to the idea of a Two Minute Tutorial and a Five Minute
+  Tutorial, which this documentation and the `project-docs` skill use.
 
 ## Projects and articles
 
