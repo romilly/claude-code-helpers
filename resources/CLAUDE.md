@@ -92,6 +92,8 @@ Mark each step in_progress/completed as you go. Don't skip steps.
 
 ## Type Annotations
 
+Adapted from HTTP4py's CLAUDE.md.
+
     Complete typing - All functions/methods must have full type annotations
     Strict pyright - Code must pass pyright in strict mode
     Return types - All methods must specify return types

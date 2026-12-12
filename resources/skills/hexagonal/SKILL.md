@@ -5,6 +5,8 @@ description: Hexagonal architecture (ports and adapters) and walking skeleton gu
 
 # Hexagonal Architecture and Walking Skeleton
 
+Hexagonal architecture, the walking skeleton and the use case format come from Alistair Cockburn; the process follows *Growing Object-Oriented Software, Guided by Tests* by Steve Freeman and Nat Pryce.
+
 ## Architecture Principles
 
 Use hexagonal (ports and adapters) architecture:

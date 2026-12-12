@@ -5,9 +5,9 @@ description: Run a TDD feature as a pipeline of subagents (test writer, implemen
 
 # TDD Pipeline
 
-> **Experimental and unevaluated.** This skill and the agents in `resources/agents/`
-> live on the `experimental/tdd-pipeline` branch until they have been compared with a
-> single session on the same tasks.
+> **Experimental.** This skill and the agents in `resources/agents/` have been used on a
+> real project with good results, but haven't yet been compared formally with a single
+> session on the same tasks.
 
 The conductor is the main session, so it runs on the session's model (Opus 5.5 by
 default; check with `/model`). The subagents' models are set in their own files.

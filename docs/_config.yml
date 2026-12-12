@@ -1,0 +1,5 @@
+title: claude-code-helpers
+description: Test-first Python development with Claude Code
+theme: jekyll-theme-primer
+exclude:
+  - "*.mm"

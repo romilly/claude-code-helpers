@@ -5,6 +5,8 @@ description: Python refactoring — the refactor step of a TDD cycle, or a plann
 
 # Python Refactoring
 
+The planned workflow is adapted from Real Python's "How to Refactor Python Code With an AI Agent" (realpython.com/ai-refactor-python). Characterization tests come from Michael Feathers' *Working Effectively with Legacy Code*; named refactorings come from Martin Fowler's catalogue.
+
 Refactoring is green-to-green: the code's structure changes, its behaviour doesn't. Never mix refactoring with new behaviour or bug fixes.
 
 Refactor only when the tests are green and there are no known bugs. In TDD those are the same condition: a known bug is a failing test that hasn't been written yet. If you find a bug, stop refactoring and fix it first, with a failing test (the bug fix process in the global CLAUDE.md), then come back to the refactoring.
