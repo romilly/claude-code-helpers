@@ -5,6 +5,8 @@ description: Five Whys root cause analysis after a defect or problem has been fi
 
 # Five Whys Root Cause Analysis
 
+The Five Whys technique comes from Sakichi Toyoda and the Toyota Production System.
+
 After a defect or problem has been fixed, use this command to find the root cause and prevent recurrence.
 
 ## Process

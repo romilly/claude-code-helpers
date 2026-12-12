@@ -20,7 +20,7 @@ We're colleagues working together. Be direct and honest:
 - Prefer simple, readable solutions over clever ones
 - Follow existing code patterns in the project before introducing new ones
 - Keep functions and methods focused—one clear purpose each
-- **Never drop database tables** unless specifically instructed. Use `CREATE TABLE IF NOT EXISTS` to preserve existing data.
+- **Never drop tables in a database that holds real data** unless specifically instructed. Tests may drop tables in a dedicated test database. Use `CREATE TABLE IF NOT EXISTS` to preserve existing data.
 - **Scripts for review**: When generating Python scripts for data processing or one-off tasks, create them in `src/<project>/helpers/` and let me review before running them. Don't execute inline Python in bash.
 
 ## Development Approach
@@ -91,6 +91,8 @@ Mark each step in_progress/completed as you go. Don't skip steps.
 **Before writing a test, ask:** "If this broke in production, would anyone notice or care?" If the answer is no, skip the test.
 
 ## Type Annotations
+
+Adapted from HTTP4py's CLAUDE.md.
 
     Complete typing - All functions/methods must have full type annotations
     Strict pyright - Code must pass pyright in strict mode

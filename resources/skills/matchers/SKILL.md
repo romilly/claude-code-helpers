@@ -5,6 +5,8 @@ description: PyHamcrest custom matcher guide. Use when several tests check the s
 
 # PyHamcrest Custom Matchers Guide
 
+Hamcrest was created by Joe Walnes, Nat Pryce and Steve Freeman; PyHamcrest is its Python port.
+
 ## When to Create a Custom Matcher
 
 Create a custom matcher when:

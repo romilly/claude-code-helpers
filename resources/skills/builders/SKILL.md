@@ -5,6 +5,8 @@ description: Test data builder guide. Use when test setup is verbose, deeply nes
 
 # Test Data Builders Guide
 
+Test data builders come from Nat Pryce, as described in *Growing Object-Oriented Software, Guided by Tests* by Steve Freeman and Nat Pryce.
+
 ## When to Create Builders
 
 Create test data builders when:

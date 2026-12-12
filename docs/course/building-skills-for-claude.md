@@ -742,3 +742,7 @@ What is the maximum recommended description length?
     [(X)] 1024 characters
     [( )] 2048 characters
     [( )] No limit
+
+---
+
+[Documentation home](../index.md) · [Project on GitHub](https://github.com/romilly/claude-code-helpers)

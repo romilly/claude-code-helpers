@@ -6,6 +6,6 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-**claude-code-helpers** - Commands, Skills and other tools for augmenting Python development with Claude Code.
+**claude-code-helpers** - A global CLAUDE.md, skills and agents for test-first Python development with Claude Code.
 
-See [[README.md]] for more information.
+See [README.md](README.md) for more information, and `docs/` for the documentation, which follows the `project-docs` skill.

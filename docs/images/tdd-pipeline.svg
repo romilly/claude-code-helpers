@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 230" width="720" height="230" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <title>The TDD pipeline: the conductor runs each stage in turn, handing off through files in .pipeline/</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555"/>
+    </marker>
+  </defs>
+  <rect width="720" height="230" fill="#ffffff"/>
+
+  <rect x="230" y="10" width="260" height="44" rx="8" fill="#fbf1e6" stroke="#b5702a"/>
+  <text x="360" y="30" text-anchor="middle" font-weight="bold" fill="#6b3f12">Conductor (main session)</text>
+  <text x="360" y="46" text-anchor="middle" fill="#6b3f12" font-size="11">plans with you, checks every stage, commits</text>
+
+  <g fill="#eef4fb" stroke="#3b6ea5">
+    <rect x="10" y="110" width="120" height="50" rx="8"/>
+    <rect x="160" y="110" width="120" height="50" rx="8"/>
+    <rect x="310" y="96" width="120" height="36" rx="8"/>
+    <rect x="310" y="138" width="120" height="36" rx="8"/>
+    <rect x="460" y="110" width="120" height="50" rx="8"/>
+  </g>
+  <g text-anchor="middle" fill="#1f3f63">
+    <text x="70" y="132" font-weight="bold">Red</text>
+    <text x="70" y="150" font-size="11">tdd-test-writer</text>
+    <text x="220" y="132" font-weight="bold">Green</text>
+    <text x="220" y="150" font-size="11">tdd-implementer</text>
+    <text x="370" y="119" font-size="11">hex-reviewer</text>
+    <text x="370" y="161" font-size="11">spec-reviewer</text>
+    <text x="520" y="132" font-weight="bold">Refactor</text>
+    <text x="520" y="150" font-size="11">tdd-refactorer</text>
+  </g>
+
+  <g stroke="#555" stroke-width="1.5" marker-end="url(#a)">
+    <line x1="130" y1="135" x2="158" y2="135"/>
+    <line x1="280" y1="135" x2="308" y2="135"/>
+    <line x1="430" y1="135" x2="458" y2="135"/>
+  </g>
+  <text x="294" y="126" text-anchor="middle" fill="#555" font-size="10">commit</text>
+  <text x="444" y="126" text-anchor="middle" fill="#555" font-size="10">you</text>
+  <text x="444" y="152" text-anchor="middle" fill="#555" font-size="10">choose</text>
+
+  <rect x="610" y="110" width="100" height="50" rx="8" fill="#f4f4f4" stroke="#777"/>
+  <text x="660" y="132" text-anchor="middle" fill="#333" font-size="12">next test</text>
+  <text x="660" y="148" text-anchor="middle" fill="#333" font-size="11">in PLAN.md</text>
+  <line x1="580" y1="135" x2="608" y2="135" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <path d="M660,160 C660,215 70,215 70,162" fill="none" stroke="#999" stroke-dasharray="4 3" stroke-width="1.2" marker-end="url(#a)"/>
+  <text x="365" y="222" text-anchor="middle" fill="#666" font-size="11">handoffs are files in .pipeline/: PLAN.md, prediction.md, red.patch, REVIEW.md, BLOCKED.md</text>
+
+  <g stroke="#b5702a" stroke-width="1" stroke-dasharray="2 3" fill="none">
+    <line x1="300" y1="54" x2="70" y2="108"/>
+    <line x1="340" y1="54" x2="220" y2="108"/>
+    <line x1="370" y1="54" x2="370" y2="94"/>
+    <line x1="410" y1="54" x2="520" y2="108"/>
+  </g>
+</svg>

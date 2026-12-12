@@ -5,8 +5,8 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "claude-code-helpers"
 version = "0.1.0"
-description = "Commands, Skills and other tools for augmenting Claude Code"
-authors = [{name = "Author Name", email = "author@example.com"}]
+description = "A global CLAUDE.md, skills and agents for test-first Python development with Claude Code"
+authors = [{name = "Romilly Cocking"}]
 license = {text = "MIT"}
 readme = "README.md"
 requires-python = ">=3.8"
@@ -32,9 +32,9 @@ test = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/{author_name}/claude-code-helpers"
-Repository = "https://github.com/{author_name}/claude-code-helpers.git"
-Issues = "https://github.com/{author_name}/claude-code-helpers/issues"
+Homepage = "https://github.com/romilly/claude-code-helpers"
+Repository = "https://github.com/romilly/claude-code-helpers.git"
+Issues = "https://github.com/romilly/claude-code-helpers/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]

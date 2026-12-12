@@ -123,27 +123,39 @@ logger = StandardLogging("my_app")
 service = MyService(logger=logger)
 ```
 
+### Log files, and keeping tests out of them
+
+- **The log directory is a parameter.** Put file-handler setup in a function that takes the directory, e.g. `configure_file_logging(log_dir: Path, logger_name: str) -> logging.Handler`. It creates the directory if needed and returns the handler so callers can detach it. Only the entry point passes the production directory (e.g. `Path("logs")`).
+- **Tests never write to the production log directory.** Components get a `FakeLogger`. An entry point takes an optional injected logger (`main(argv, *, logger: LoggingPort | None = None)`) and configures file logging only when none is given, so tests that pass a `FakeLogger` never create the log file. Tests of the file-handler setup pass pytest's `tmp_path` and a logger name unique to the test, and remove and close the returned handler afterwards so it can't leak into other tests.
+- **Production log directories go in `.gitignore`.**
+- **A terminal UI (e.g. Textual) logs to a file, never to the console**, because log lines written to the terminal corrupt the screen. Give file log lines timestamps.
+
 ## Step 6: Test with FakeLogger
 
 Use PyHamcrest `has_item` to assert specific log messages without being brittle about the full list.
 
 ```python
-from hamcrest import assert_that, has_item
-from adapters.fake_logger import FakeLogger
+from hamcrest import assert_that, equal_to, has_item
+from tests.adapters.fake_logger import FakeLogger
 
 
 def test_logs_warning_when_something_fails() -> None:
     logger = FakeLogger()
     service = MyService(logger=logger)
     service.do_risky_thing()
-    assert_that(logger.messages, has_item(("warning", "Something went wrong")))
+    expected: tuple[str, str] = ("warning", "Something went wrong")
+    assert_that(logger.messages, has_item(equal_to(expected)))
 ```
+
+Under strict pyright, `has_item(("warning", "..."))` fails: the bare tuple is inferred as a tuple of literal types, so the matcher's type doesn't match `list[tuple[str, str]]`. Wrapping the expected value in `equal_to` fixes it; typing the tuple alone is not enough.
 
 ## Key principles
 
 - **Domain and application code** depend on `LoggingPort`, never on `import logging`
 - **StandardLogging** is a thin wrapper — it does not configure handlers
 - **Caller configures handlers** — the entry point sets up file/console handlers, levels, and formatters on the Python logger before creating `StandardLogging`
+- **Log directory is a parameter** — tests inject `FakeLogger` or pass `tmp_path`, and never write to the production log directory, which is gitignored
+- **A TUI logs to a file**, never the console
 - **FakeLogger** stores `(level, message)` tuples — simple and easy to assert against
 - **Logger is required** — pass it as a constructor parameter, not optional
 - **Replace print statements** with appropriate logger calls when adding logging
