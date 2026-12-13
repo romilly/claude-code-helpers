@@ -2,6 +2,8 @@
 
 ![The pipeline stages](../images/tdd-pipeline.svg)
 
+*You can see a more detalled flowchart in* [[approach.md]]
+
 ## Status
 
 The pipeline is experimental. It has been used on one real project for three days, with
