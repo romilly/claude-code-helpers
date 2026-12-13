@@ -2,7 +2,7 @@
 
 ![The pipeline stages](../images/tdd-pipeline.svg)
 
-*You can see a more detalled flowchart in* [[approach.md]]
+*You can see a more detailed flowchart in* [The approach](approach.md)
 
 ## Status
 
