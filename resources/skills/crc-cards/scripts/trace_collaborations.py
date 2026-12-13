@@ -38,6 +38,7 @@ class Edge(NamedTuple):
     role: str
     method: str
     calls: int
+    ancestors: tuple[str, ...] = ()
 
 
 class Creation(NamedTuple):
@@ -51,6 +52,7 @@ class CollaborationTracer:
         self._package = package
         self._exclude = exclude
         self._counts: Counter[tuple[str, str, str, str]] = Counter()
+        self._ancestors: dict[str, tuple[str, ...]] = {}
         self._creations: Counter[tuple[str, str]] = Counter()
         self._tool_id: int | None = None
 
@@ -79,7 +81,8 @@ class CollaborationTracer:
         self._tool_id = None
 
     def edges(self) -> list[Edge]:
-        edges = [Edge(*key, n) for key, n in self._counts.items()]
+        edges = [Edge(*key, n, self._ancestors.get(key[1], ()))
+                 for key, n in self._counts.items()]
         return sorted(edges, key=lambda e: (-e.calls, e.caller, e.callee, e.method))
 
     def creations(self) -> list[Creation]:
@@ -112,6 +115,9 @@ class CollaborationTracer:
         else:
             role = self._role(type(callee))
             self._counts[(caller_class, callee_class, role, code.co_name)] += 1
+            if callee_class not in self._ancestors:
+                self._ancestors[callee_class] = tuple(
+                    base.__name__ for base in type(callee).__mro__[1:] if self._owns(base))
         return None
 
     def _in_package(self, frame: FrameType) -> bool:
@@ -132,21 +138,30 @@ class CollaborationTracer:
 
 def compare_with_cards(edges: Iterable[Edge],
                        card_files: Iterable[str | Path]) -> dict[str, dict[str, list[str]]]:
-    """For each class whose observed collaborators differ from its card, list the
-    collaborators that are not on the card and those on the card never used."""
+    """For each class on the cards whose observed collaborators differ from its card,
+    list the collaborators not on the card and the card's collaborators never used.
+
+    A card may name the callee's class, its role, or any of its base classes in the
+    package. A collaborator missing from the card is reported by its role."""
     cards: dict[str, set[str]] = {}
     for card_file in card_files:
         cards.update(read_cards(Path(card_file).read_text()))
-    observed: dict[str, set[str]] = {}
+    used: dict[str, set[str]] = {name: set() for name in cards}
+    missing: dict[str, set[str]] = {name: set() for name in cards}
     for edge in edges:
-        observed.setdefault(edge.caller, set()).add(edge.role)
+        if edge.caller not in cards:
+            continue
+        matches = cards[edge.caller] & {edge.callee, edge.role, *edge.ancestors}
+        if matches:
+            used[edge.caller] |= matches
+        else:
+            missing[edge.caller].add(edge.role)
     report: dict[str, dict[str, list[str]]] = {}
-    for name in sorted(cards.keys() | observed.keys()):
-        on_card = cards.get(name, set())
-        used = observed.get(name, set())
-        if on_card != used:
-            report[name] = {"not_on_card": sorted(used - on_card),
-                            "never_used": sorted(on_card - used)}
+    for name in sorted(cards):
+        never_used = cards[name] - used[name]
+        if missing[name] or never_used:
+            report[name] = {"not_on_card": sorted(missing[name]),
+                            "never_used": sorted(never_used)}
     return report
 
 

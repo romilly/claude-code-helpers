@@ -33,7 +33,7 @@ def place_two_orders() -> None:
 
 
 def edges_of(tracer: object) -> list[tuple[str, str, str, str, int]]:
-    return [tuple(e) for e in tracer.edges()]  # type: ignore[attr-defined]
+    return [tuple(e)[:5] for e in tracer.edges()]  # type: ignore[attr-defined]
 
 
 def test_records_collaborations_with_the_callee_class_its_role_and_counts():
@@ -118,3 +118,27 @@ def test_saves_edges_as_json(tmp_path: Path):
     import json
     saved = json.loads(out.read_text())
     assert_that(saved["edges"][0], has_entries(caller="PlaceOrder", calls=2))
+
+
+def write_card(path: Path, candidate: str, collaborators: str) -> Path:
+    path.write_text(
+        f"## Candidate: {candidate}\n\n"
+        "| Responsibility | Kind | Collaborators |\n"
+        "| --- | --- | --- |\n"
+        f"| Do things | doing | {collaborators} |\n"
+    )
+    return path
+
+
+def test_a_card_may_name_any_package_base_class_of_the_callee(tmp_path: Path):
+    card = write_card(tmp_path / "card.md", "PlaceOrder", "Priced, PaymentGateway")
+    with tc.CollaborationTracer("tests.collab_example") as tracer:
+        place_two_orders()
+    assert_that(tc.compare_with_cards(tracer.edges(), [card]), empty())
+
+
+def test_reports_only_classes_that_have_cards(tmp_path: Path):
+    card = write_card(tmp_path / "card.md", "Ledger", "—")
+    with tc.CollaborationTracer("tests.collab_example") as tracer:
+        place_two_orders()
+    assert_that(tc.compare_with_cards(tracer.edges(), [card]), empty())

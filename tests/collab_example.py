@@ -27,7 +27,11 @@ class AuditingPaymentGateway(PaymentGateway):
         return True
 
 
-class Basket:
+class Priced:
+    """A plain base class, not an ABC."""
+
+
+class Basket(Priced):
     def __init__(self, prices: list[int]) -> None:
         self._prices = prices
 

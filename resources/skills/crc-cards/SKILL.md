@@ -144,12 +144,14 @@ import json
 from pathlib import Path
 
 saved = json.loads(Path("tests/output/collaborations.json").read_text())
-edges = [Edge(**e) for e in saved["edges"]]
+edges = [Edge(**{**e, "ancestors": tuple(e["ancestors"])}) for e in saved["edges"]]
 compare_with_cards(edges, Path("design/crc").glob("*.md"))
 ```
 
-The result lists, for each class whose behaviour differs from its card, the collaborators
-it uses that aren't on the card and the card's collaborators it never used. Discuss each
+The result covers only classes that have cards. For each one whose behaviour differs
+from its card, it lists the collaborators it uses that aren't on the card and the card's
+collaborators it never used. A card may name the callee's class, its role, or any of its
+base classes in the package. Discuss each
 difference with the user: either the card or the code is wrong. The edge counts are also
 a clue to control style: many different small requests from one class to an information
 holder suggest centralised control.
