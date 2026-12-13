@@ -40,6 +40,9 @@ contains `.pipeline/` before you start.
 2. **Agree the seams.** List the ports (and, for the walking skeleton, the end-to-end
    entry point) that tests will exercise, each with one line on what testing there
    catches and what it misses. No test is planned at a seam the user hasn't agreed.
+   If it isn't obvious which objects should know, do or decide what, design them
+   with the `crc-cards` skill first, and record each control centre's style in
+   `PLAN.md`.
 3. **Write the test list** in `PLAN.md`, one line per test, as `- [ ] [TEST] ...`.
    Name tests in domain language, describing behaviour, without articles:
    `Empty cart totals zero`, not `calculate_total returns 0 when the list is empty`.

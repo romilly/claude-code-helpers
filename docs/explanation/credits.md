@@ -19,6 +19,13 @@ These instructions build on other people's ideas and work.
   [*Unifying User Stories, Use Cases, and Story Maps*](https://www.amazon.co.uk/s?k=9798998586255).
 - **Martin Fowler**, [*Refactoring*](https://refactoring.com/catalog/): the catalogue that
   `references/smells.md` in the `refactoring` skill points to.
+- **Rebecca Wirfs-Brock and Alan McKean**,
+  [*Object Design: Roles, Responsibilities, and Collaborations*](https://www.amazon.co.uk/s?k=9780201379433):
+  responsibility-driven design, role stereotypes, control styles and trust regions, in
+  the `crc-cards` skill.
+- **Kent Beck and Ward Cunningham**,
+  [A Laboratory for Teaching Object-Oriented Thinking](https://c2.com/doc/oopsla89/paper.html)
+  (OOPSLA 1989): CRC cards.
 - **Michael Feathers**, *Working Effectively with Legacy Code*: characterization tests,
   used to pin behaviour before planned refactoring.
 - **Sakichi Toyoda** and the Toyota Production System: the Five Whys, in the `five-whys`
