@@ -103,6 +103,56 @@ The cards feed the hexagonal design and the test list:
 
 Mock or fake roles, never an object's internals.
 
+## Checking the cards against running code
+
+`scripts/trace_collaborations.py` (Python 3.12+) records which classes actually call
+which while the tests run, and compares that with the cards. Fakes and real adapters are
+recorded under the ABC port they implement, so the names match the roles on the cards.
+
+To use it, add this fixture to the project's `tests/conftest.py`, with the project's
+top-level package in place of `shop`:
+
+```python
+import os
+import sys
+from collections.abc import Iterator
+from pathlib import Path
+
+import pytest
+
+
+@pytest.fixture(scope="session", autouse=True)
+def trace_collaborations() -> Iterator[None]:
+    if not os.environ.get("TRACE_COLLABORATIONS"):
+        yield
+        return
+    sys.path.insert(0, str(Path.home() / ".claude/skills/crc-cards/scripts"))
+    from trace_collaborations import CollaborationTracer
+    with CollaborationTracer("shop") as tracer:
+        yield
+    tracer.save("tests/output/collaborations.json")
+```
+
+Run `TRACE_COLLABORATIONS=1 pytest`, then compare:
+
+```python
+from trace_collaborations import CollaborationTracer, Edge, compare_with_cards
+import json
+from pathlib import Path
+
+edges = [Edge(**e) for e in json.loads(Path("tests/output/collaborations.json").read_text())]
+compare_with_cards(edges, Path("design/crc").glob("*.md"))
+```
+
+The result lists, for each class whose behaviour differs from its card, the collaborators
+it uses that aren't on the card and the card's collaborators it never used. Discuss each
+difference with the user: either the card or the code is wrong. The edge counts are also
+a clue to control style: many different small requests from one class to an information
+holder suggest centralised control.
+
+The tracer only sees what the tests run, and reading a plain attribute isn't a call, so
+it can't see "asks" of that kind.
+
 ## Diagrams
 
 If the user wants a picture, draw a Mermaid `classDiagram` with the stereotype as an
