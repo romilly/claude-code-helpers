@@ -7,7 +7,8 @@ from types import ModuleType
 
 from hamcrest import assert_that, contains_inanyorder, empty, equal_to, has_entries
 
-from tests.collab_example import Basket, FakePaymentGateway, PlaceOrder
+from tests.collab_example import (AuditingPaymentGateway, Basket, FakePaymentGateway,
+                                  Ledger, PlaceOrder)
 
 TRACER_PATH = (Path(__file__).parents[1]
                / "resources" / "skills" / "crc-cards" / "scripts" / "trace_collaborations.py")
@@ -31,17 +32,49 @@ def place_two_orders() -> None:
     order.place(Basket([3]))
 
 
-def traced_edges() -> list[tuple[str, str, str, int]]:
+def edges_of(tracer: object) -> list[tuple[str, str, str, str, int]]:
+    return [tuple(e) for e in tracer.edges()]  # type: ignore[attr-defined]
+
+
+def test_records_collaborations_with_the_callee_class_its_role_and_counts():
     with tc.CollaborationTracer("tests.collab_example") as tracer:
         place_two_orders()
-    return [(e.caller, e.callee, e.method, e.count) for e in tracer.edges()]
-
-
-def test_records_collaborations_between_classes_as_roles_with_counts():
-    assert_that(traced_edges(), contains_inanyorder(
-        ("PlaceOrder", "Basket", "total", 2),
-        ("PlaceOrder", "PaymentGateway", "charge", 2),
+    assert_that(edges_of(tracer), contains_inanyorder(
+        ("PlaceOrder", "Basket", "Basket", "total", 2),
+        ("PlaceOrder", "FakePaymentGateway", "PaymentGateway", "charge", 2),
     ))
+
+
+def test_records_the_concrete_class_as_caller_even_when_it_implements_a_port():
+    with tc.CollaborationTracer("tests.collab_example") as tracer:
+        PlaceOrder(AuditingPaymentGateway(Ledger())).place(Basket([5]))
+    assert_that(edges_of(tracer), contains_inanyorder(
+        ("PlaceOrder", "Basket", "Basket", "total", 1),
+        ("PlaceOrder", "AuditingPaymentGateway", "PaymentGateway", "charge", 1),
+        ("AuditingPaymentGateway", "Ledger", "Ledger", "record", 1),
+    ))
+
+
+def test_records_construction_separately_from_requests():
+    with tc.CollaborationTracer("tests.collab_example") as tracer:
+        order = PlaceOrder(FakePaymentGateway())
+        order.make_basket([1])
+    assert_that(edges_of(tracer), empty())
+    assert_that(tracer.creations(), contains_inanyorder(("PlaceOrder", "Basket", 1)))
+
+
+class Shopper:
+    def shop(self, basket: Basket) -> int:
+        return basket.total()
+
+
+def test_ignores_callers_in_excluded_modules():
+    with tc.CollaborationTracer("tests") as everything:
+        Shopper().shop(Basket([1]))
+    with tc.CollaborationTracer("tests", exclude=("tests.test_",)) as without_tests:
+        Shopper().shop(Basket([1]))
+    assert_that([e.caller for e in everything.edges()], contains_inanyorder("Shopper"))
+    assert_that(without_tests.edges(), empty())
 
 
 def test_ignores_calls_after_the_tracer_stops():
@@ -84,4 +117,4 @@ def test_saves_edges_as_json(tmp_path: Path):
 
     import json
     saved = json.loads(out.read_text())
-    assert_that(saved[0], has_entries(caller="PlaceOrder", count=2))
+    assert_that(saved["edges"][0], has_entries(caller="PlaceOrder", calls=2))

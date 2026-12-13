@@ -106,11 +106,14 @@ Mock or fake roles, never an object's internals.
 ## Checking the cards against running code
 
 `scripts/trace_collaborations.py` (Python 3.12+) records which classes actually call
-which while the tests run, and compares that with the cards. Fakes and real adapters are
-recorded under the ABC port they implement, so the names match the roles on the cards.
+which while the tests run, and compares that with the cards. Each call records the
+caller's class, the callee's class, and the callee's role: the abstract base class in
+the package that it implements, so fakes and real adapters share the role named on the
+cards. Construction (`__init__`) is recorded separately, as creations.
 
 To use it, add this fixture to the project's `tests/conftest.py`, with the project's
-top-level package in place of `shop`:
+top-level package in place of `shop`. Exclude the test modules if they live inside the
+package, or test classes will appear as collaborators:
 
 ```python
 import os
@@ -128,7 +131,7 @@ def trace_collaborations() -> Iterator[None]:
         return
     sys.path.insert(0, str(Path.home() / ".claude/skills/crc-cards/scripts"))
     from trace_collaborations import CollaborationTracer
-    with CollaborationTracer("shop") as tracer:
+    with CollaborationTracer("shop", exclude=("shop.tests",)) as tracer:
         yield
     tracer.save("tests/output/collaborations.json")
 ```
@@ -140,7 +143,8 @@ from trace_collaborations import CollaborationTracer, Edge, compare_with_cards
 import json
 from pathlib import Path
 
-edges = [Edge(**e) for e in json.loads(Path("tests/output/collaborations.json").read_text())]
+saved = json.loads(Path("tests/output/collaborations.json").read_text())
+edges = [Edge(**e) for e in saved["edges"]]
 compare_with_cards(edges, Path("design/crc").glob("*.md"))
 ```
 

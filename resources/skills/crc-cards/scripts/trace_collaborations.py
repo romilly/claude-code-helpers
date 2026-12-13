@@ -8,10 +8,12 @@ pytest fixture:
     tracer.save("collaborations.json")
     compare_with_cards(tracer.edges(), Path("design/crc").glob("*.md"))
 
-An edge records that a method of one class called a method of another, within the
-package. A class that implements one of the package's abstract base classes is
-recorded under that ABC's name, so fakes and real adapters both appear as the role
-(port) they play, as on the cards. Calls an object makes on itself are ignored.
+An edge records that a method of one class (the caller) called a method of another
+object (the callee), within the package. Each edge also gives the callee's role: the
+first abstract base class in the package that the callee's class inherits from, or its
+own class if there is none. Fakes and real adapters therefore share a role, which is the
+name to use on the cards. Calls an object makes on itself are ignored. Calls to
+__init__ are recorded separately, as creations, not as collaborations.
 """
 
 from __future__ import annotations
@@ -23,25 +25,33 @@ import sys
 from abc import ABCMeta
 from collections import Counter
 from collections.abc import Iterable
-from dataclasses import asdict, dataclass
 from pathlib import Path
 from types import CodeType, FrameType, TracebackType
+from typing import NamedTuple
 
 monitoring = sys.monitoring
 
 
-@dataclass(frozen=True)
-class Edge:
+class Edge(NamedTuple):
     caller: str
     callee: str
+    role: str
     method: str
-    count: int
+    calls: int
+
+
+class Creation(NamedTuple):
+    creator: str
+    created: str
+    times: int
 
 
 class CollaborationTracer:
-    def __init__(self, package: str) -> None:
+    def __init__(self, package: str, exclude: tuple[str, ...] = ()) -> None:
         self._package = package
-        self._counts: Counter[tuple[str, str, str]] = Counter()
+        self._exclude = exclude
+        self._counts: Counter[tuple[str, str, str, str]] = Counter()
+        self._creations: Counter[tuple[str, str]] = Counter()
         self._tool_id: int | None = None
 
     def __enter__(self) -> CollaborationTracer:
@@ -69,12 +79,17 @@ class CollaborationTracer:
         self._tool_id = None
 
     def edges(self) -> list[Edge]:
-        edges = [Edge(caller, callee, method, count)
-                 for (caller, callee, method), count in self._counts.items()]
-        return sorted(edges, key=lambda e: (-e.count, e.caller, e.callee, e.method))
+        edges = [Edge(*key, n) for key, n in self._counts.items()]
+        return sorted(edges, key=lambda e: (-e.calls, e.caller, e.callee, e.method))
+
+    def creations(self) -> list[Creation]:
+        made = [Creation(*key, n) for key, n in self._creations.items()]
+        return sorted(made, key=lambda c: (-c.times, c.creator, c.created))
 
     def save(self, path: str | Path) -> None:
-        Path(path).write_text(json.dumps([asdict(e) for e in self.edges()], indent=2))
+        data = {"edges": [e._asdict() for e in self.edges()],
+                "creations": [c._asdict() for c in self.creations()]}
+        Path(path).write_text(json.dumps(data, indent=2))
 
     def _on_start(self, code: CodeType, offset: int) -> object:
         frame = _calling_frame()
@@ -88,14 +103,21 @@ class CollaborationTracer:
                                  if _is_method(caller_frame.f_code) else None)
         if callee is None or caller is None:
             return None
-        caller_role = self._role(type(caller))
-        callee_role = self._role(type(callee))
-        if caller_role != callee_role:
-            self._counts[(caller_role, callee_role, code.co_name)] += 1
+        caller_class = type(caller).__name__
+        callee_class = type(callee).__name__
+        if caller_class == callee_class:
+            return None
+        if code.co_name == "__init__":
+            self._creations[(caller_class, callee_class)] += 1
+        else:
+            role = self._role(type(callee))
+            self._counts[(caller_class, callee_class, role, code.co_name)] += 1
         return None
 
     def _in_package(self, frame: FrameType) -> bool:
         name = str(frame.f_globals.get("__name__", ""))
+        if name.startswith(self._exclude) and self._exclude:
+            return False
         return name == self._package or name.startswith(self._package + ".")
 
     def _role(self, cls: type) -> str:
@@ -117,7 +139,7 @@ def compare_with_cards(edges: Iterable[Edge],
         cards.update(read_cards(Path(card_file).read_text()))
     observed: dict[str, set[str]] = {}
     for edge in edges:
-        observed.setdefault(edge.caller, set()).add(edge.callee)
+        observed.setdefault(edge.caller, set()).add(edge.role)
     report: dict[str, dict[str, list[str]]] = {}
     for name in sorted(cards.keys() | observed.keys()):
         on_card = cards.get(name, set())
