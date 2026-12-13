@@ -177,6 +177,7 @@ def read_cards(text: str) -> dict[str, set[str]]:
             current = None
         elif current is not None and line.startswith("|"):
             cell = line.strip().strip("|").split("|")[-1]
+            cell = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", cell)
             for name in cell.split(","):
                 name = re.sub(r"\(.*?\)", "", name).strip()
                 if re.fullmatch(r"[A-Za-z_]\w*", name) and name != "Collaborators":

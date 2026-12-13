@@ -142,3 +142,14 @@ def test_reports_only_classes_that_have_cards(tmp_path: Path):
     with tc.CollaborationTracer("tests.collab_example") as tracer:
         place_two_orders()
     assert_that(tc.compare_with_cards(tracer.edges(), [card]), empty())
+
+
+def test_reads_collaborators_written_as_markdown_links():
+    cards = tc.read_cards(
+        "## Candidate: PlaceOrder\n\n"
+        "| Responsibility | Kind | Collaborators |\n"
+        "| --- | --- | --- |\n"
+        "| Take payment | doing | [PaymentGateway](#candidate-paymentgateway) (dependency), "
+        "[Basket](#candidate-basket) |\n"
+    )
+    assert_that(cards, equal_to({"PlaceOrder": {"PaymentGateway", "Basket"}}))

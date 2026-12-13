@@ -24,8 +24,8 @@ Themes: <theme>; <theme>; <theme>
 
 | Responsibility | Kind | Collaborators |
 | --- | --- | --- |
-| <Strong verb + object> | doing | <RoleName> |
-| <...> | deciding | <RoleName>, <RoleName> |
+| <Strong verb + object> | doing | [<RoleName>](#candidate-<rolename>) |
+| <...> | deciding | [<RoleName>](#candidate-<rolename>), [<Other>](#candidate-<other>) |
 | <...> | knowing | — |
 
 Contract:
@@ -38,7 +38,7 @@ Contract:
 - Stereotypes: interfacer
 - Purpose: A <RoleName> is <the system's view of ...>; it <transforms ...>.
 - Port: <package.ports.RoleName>
-- Players: <FakeRoleName> (tests), <RealRoleName> (adapter)
+- Players: <FakeRoleName> (tests), <RealRoleName> (adapter), linked to their cards if they have one
 - Trust: border
 
 | Responsibility | Kind | Collaborators |

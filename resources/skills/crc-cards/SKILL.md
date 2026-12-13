@@ -24,7 +24,8 @@ Skip it for a change that adds no new objects or decisions.
 ## Where the cards live
 
 One Markdown file per use case or neighbourhood, at `design/crc/<use-case>.md`, using
-`assets/crc-template.md`. Commit the cards with the plan. They are working notes: rename,
+`assets/crc-template.md`. Link each collaborator to its card (`[Step](#candidate-step)`), so
+readers can follow a collaboration from card to card. Commit the cards with the plan. They are working notes: rename,
 split and discard candidates freely, and update the cards when the code teaches you
 something.
 
