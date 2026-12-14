@@ -153,3 +153,17 @@ def test_reads_collaborators_written_as_markdown_links():
         "[Basket](#candidate-basket) |\n"
     )
     assert_that(cards, equal_to({"PlaceOrder": {"PaymentGateway", "Basket"}}))
+
+
+def test_does_not_check_role_cards_whose_calls_come_from_their_players(tmp_path: Path):
+    card = tmp_path / "card.md"
+    card.write_text(
+        "## Candidate: PaymentGateway\n\n"
+        "- Kind: role\n\n"
+        "| Responsibility | Kind | Collaborators |\n"
+        "| --- | --- | --- |\n"
+        "| Record each charge | doing | Ledger |\n"
+    )
+    with tc.CollaborationTracer("tests.collab_example") as tracer:
+        place_two_orders()
+    assert_that(tc.compare_with_cards(tracer.edges(), [card]), empty())

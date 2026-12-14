@@ -142,10 +142,15 @@ def compare_with_cards(edges: Iterable[Edge],
     list the collaborators not on the card and the card's collaborators never used.
 
     A card may name the callee's class, its role, or any of its base classes in the
-    package. A collaborator missing from the card is reported by its role."""
+    package. A collaborator missing from the card is reported by its role. Role cards
+    (`- Kind: role`) are not checked: their calls come from their players, which have
+    cards of their own."""
     cards: dict[str, set[str]] = {}
     for card_file in card_files:
-        cards.update(read_cards(Path(card_file).read_text()))
+        text = Path(card_file).read_text()
+        roles = role_names(text)
+        cards.update({name: names for name, names in read_cards(text).items()
+                      if name not in roles})
     used: dict[str, set[str]] = {name: set() for name in cards}
     missing: dict[str, set[str]] = {name: set() for name in cards}
     for edge in edges:
@@ -183,6 +188,19 @@ def read_cards(text: str) -> dict[str, set[str]]:
                 if re.fullmatch(r"[A-Za-z_]\w*", name) and name != "Collaborators":
                     current.add(name)
     return cards
+
+
+def role_names(text: str) -> set[str]:
+    """The candidates whose cards say `- Kind: role`."""
+    roles: set[str] = set()
+    current = ""
+    for line in text.splitlines():
+        heading = re.match(r"##\s+Candidate:\s*(\w+)", line)
+        if heading:
+            current = heading.group(1)
+        elif re.match(r"-\s*Kind:\s*role\b", line) and current:
+            roles.add(current)
+    return roles
 
 
 def _calling_frame() -> FrameType | None:
