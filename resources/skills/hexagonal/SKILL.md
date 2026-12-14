@@ -30,6 +30,8 @@ tests/
 ## Walking Skeleton
 
 1. Define the use case (Cockburn style: system, actor, goal, main scenario, extensions)
+   - If it isn't obvious which objects should know, do or decide what, design them
+     with `/rdd` before writing tests
 2. Build minimal end-to-end with fake adapters returning hardcoded results
 3. Verify with end-to-end tests in clean environment
 4. Iterate with TDD, replacing fakes incrementally

@@ -11,8 +11,10 @@ pip install -r requirements-test.txt
 pytest
 ```
 
-The tests cover the refactoring gate (`resources/skills/refactoring/scripts/gate.py`). The
-skills and agents are prose, so they have no automated tests.
+The tests cover the scripts: the refactoring gate
+(`resources/skills/refactoring/scripts/gate.py`) and the collaboration tracer
+(`resources/skills/rdd/scripts/trace_collaborations.py`). The skills and agents are
+prose, so they have no automated tests.
 
 ## Repository layout
 
@@ -22,7 +24,7 @@ resources/
   skills/            one folder per skill, each with a SKILL.md
   agents/            subagents for the TDD pipeline
 src/                 placeholder package (the code is the gate script)
-tests/               tests for the refactoring gate
+tests/               tests for the scripts
 docs/                this site, served by GitHub Pages
 plan/                planning mind map
 ```
