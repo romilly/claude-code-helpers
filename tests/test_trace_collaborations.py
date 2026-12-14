@@ -1,4 +1,4 @@
-"""Tests for the collaboration tracer (resources/skills/crc-cards/scripts/trace_collaborations.py)."""
+"""Tests for the collaboration tracer (resources/skills/rdd/scripts/trace_collaborations.py)."""
 
 import importlib.util
 import sys
@@ -11,7 +11,7 @@ from tests.collab_example import (AuditingPaymentGateway, Basket, FakePaymentGat
                                   Ledger, PlaceOrder)
 
 TRACER_PATH = (Path(__file__).parents[1]
-               / "resources" / "skills" / "crc-cards" / "scripts" / "trace_collaborations.py")
+               / "resources" / "skills" / "rdd" / "scripts" / "trace_collaborations.py")
 
 
 def load_tracer() -> ModuleType:

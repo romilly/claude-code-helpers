@@ -22,7 +22,7 @@ These instructions build on other people's ideas and work.
 - **Rebecca Wirfs-Brock and Alan McKean**,
   [*Object Design: Roles, Responsibilities, and Collaborations*](https://www.amazon.co.uk/s?k=9780201379433):
   responsibility-driven design, role stereotypes, control styles and trust regions, in
-  the `crc-cards` skill.
+  the `rdd` skill.
 - **Kent Beck and Ward Cunningham**,
   [A Laboratory for Teaching Object-Oriented Thinking](https://c2.com/doc/oopsla89/paper.html)
   (OOPSLA 1989): CRC cards.

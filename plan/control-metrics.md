@@ -1,7 +1,7 @@
 # Planned: static control-style checks (`control_metrics.py`)
 
 A baseline-relative gate, in the style of the refactoring skill's `gate.py`, to go with
-the `crc-cards` skill and its run-time collaboration tracer. Checks start as warnings
+the `rdd` skill and its run-time collaboration tracer. Checks start as warnings
 until their false alarms are understood on real code.
 
 1. **Card drift:** a class's collaborators (constructor parameters, using their type

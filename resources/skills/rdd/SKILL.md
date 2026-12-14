@@ -1,9 +1,9 @@
 ---
-name: crc-cards
-description: Responsibility-driven design with CRC cards (Candidates, Responsibilities, Collaborators), following Wirfs-Brock and McKean's Object Design. Use when designing the objects for a use case before writing the test list, when deciding where decisions should live (control style), when a class is doing too much, or when the user mentions CRC cards, roles, responsibilities, role stereotypes or control style.
+name: rdd
+description: Responsibility-driven design (RDD) with CRC cards (Candidates, Responsibilities, Collaborators), following Wirfs-Brock and McKean's Object Design. Use when designing the objects for a use case before writing the test list, when deciding where decisions should live (control style), when a class is doing too much, or when the user mentions RDD, responsibility-driven design, CRC cards, roles, responsibilities, role stereotypes or control style.
 ---
 
-# CRC Cards and Responsibility-Driven Design
+# Responsibility-Driven Design with CRC Cards
 
 This skill follows Rebecca Wirfs-Brock and Alan McKean, *Object Design: Roles,
 Responsibilities, and Collaborations* (Addison-Wesley, 2003). CRC cards were invented by
@@ -130,7 +130,7 @@ def trace_collaborations() -> Iterator[None]:
     if not os.environ.get("TRACE_COLLABORATIONS"):
         yield
         return
-    sys.path.insert(0, str(Path.home() / ".claude/skills/crc-cards/scripts"))
+    sys.path.insert(0, str(Path.home() / ".claude/skills/rdd/scripts"))
     from trace_collaborations import CollaborationTracer
     with CollaborationTracer("shop", exclude=("shop.tests",)) as tracer:
         yield

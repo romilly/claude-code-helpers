@@ -13,7 +13,7 @@ pytest
 
 The tests cover the scripts: the refactoring gate
 (`resources/skills/refactoring/scripts/gate.py`) and the collaboration tracer
-(`resources/skills/crc-cards/scripts/trace_collaborations.py`). The skills and agents are
+(`resources/skills/rdd/scripts/trace_collaborations.py`). The skills and agents are
 prose, so they have no automated tests.
 
 ## Repository layout
