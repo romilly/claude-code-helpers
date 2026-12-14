@@ -167,3 +167,33 @@ def test_does_not_check_role_cards_whose_calls_come_from_their_players(tmp_path:
     with tc.CollaborationTracer("tests.collab_example") as tracer:
         place_two_orders()
     assert_that(tc.compare_with_cards(tracer.edges(), [card]), empty())
+
+
+def test_a_class_without_a_card_is_checked_against_its_nearest_carded_base_class(tmp_path: Path):
+    card = tmp_path / "card.md"
+    card.write_text(
+        "## Candidate: PaymentGateway\n\n"
+        "- Kind: object\n\n"
+        "| Responsibility | Kind | Collaborators |\n"
+        "| --- | --- | --- |\n"
+        "| Charge | doing | Basket |\n"
+    )
+    with tc.CollaborationTracer("tests.collab_example") as tracer:
+        PlaceOrder(AuditingPaymentGateway(Ledger())).place(Basket([5]))
+    assert_that(tc.compare_with_cards(tracer.edges(), [card]), equal_to({
+        "PaymentGateway": {"not_on_card": ["Ledger"], "never_used": ["Basket"]},
+    }))
+
+
+def test_does_not_check_module_cards(tmp_path: Path):
+    card = tmp_path / "card.md"
+    card.write_text(
+        "## Candidate: web_glue\n\n"
+        "- Kind: module\n\n"
+        "| Responsibility | Kind | Collaborators |\n"
+        "| --- | --- | --- |\n"
+        "| Render | doing | Basket |\n"
+    )
+    with tc.CollaborationTracer("tests.collab_example") as tracer:
+        place_two_orders()
+    assert_that(tc.compare_with_cards(tracer.edges(), [card]), empty())

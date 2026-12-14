@@ -15,7 +15,7 @@ Themes: <theme>; <theme>; <theme>
 
 ## Candidate: <Name>
 
-- Kind: object                <!-- object | role -->
+- Kind: object                <!-- object | role | module -->
 - Stereotypes: <coordinator>
 - Purpose: A <Name> is a <stereotype> that <knows or does ...>.
 - Layer: application          <!-- domain | application | adapter -->

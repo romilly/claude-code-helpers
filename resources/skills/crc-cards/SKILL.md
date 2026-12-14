@@ -152,8 +152,11 @@ compare_with_cards(edges, Path("design/crc").glob("*.md"))
 The result covers only classes that have cards. For each one whose behaviour differs
 from its card, it lists the collaborators it uses that aren't on the card and the card's
 collaborators it never used. A card may name the callee's class, its role, or any of its
-base classes in the package. Role cards aren't checked, because their calls come from
-their players: check those players' cards instead. Discuss each
+base classes in the package. A class without a card of its own is checked
+against the card of its nearest base class that has one, so a card for an abstract
+base class covers its subclasses. Only object cards are checked: a role's calls come
+from its players, and a module's functions (`- Kind: module`) are invisible to the
+tracer, which records calls between objects. Discuss each
 difference with the user: either the card or the code is wrong. The edge counts are also
 a clue to control style: many different small requests from one class to an information
 holder suggest centralised control.

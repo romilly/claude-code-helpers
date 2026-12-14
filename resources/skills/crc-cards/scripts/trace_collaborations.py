@@ -39,6 +39,7 @@ class Edge(NamedTuple):
     method: str
     calls: int
     ancestors: tuple[str, ...] = ()
+    caller_ancestors: tuple[str, ...] = ()
 
 
 class Creation(NamedTuple):
@@ -81,7 +82,7 @@ class CollaborationTracer:
         self._tool_id = None
 
     def edges(self) -> list[Edge]:
-        edges = [Edge(*key, n, self._ancestors.get(key[1], ()))
+        edges = [Edge(*key, n, self._ancestors.get(key[1], ()), self._ancestors.get(key[0], ()))
                  for key, n in self._counts.items()]
         return sorted(edges, key=lambda e: (-e.calls, e.caller, e.callee, e.method))
 
@@ -115,9 +116,10 @@ class CollaborationTracer:
         else:
             role = self._role(type(callee))
             self._counts[(caller_class, callee_class, role, code.co_name)] += 1
-            if callee_class not in self._ancestors:
-                self._ancestors[callee_class] = tuple(
-                    base.__name__ for base in type(callee).__mro__[1:] if self._owns(base))
+            for obj in (callee, caller):
+                if type(obj).__name__ not in self._ancestors:
+                    self._ancestors[type(obj).__name__] = tuple(
+                        base.__name__ for base in type(obj).__mro__[1:] if self._owns(base))
         return None
 
     def _in_package(self, frame: FrameType) -> bool:
@@ -142,25 +144,29 @@ def compare_with_cards(edges: Iterable[Edge],
     list the collaborators not on the card and the card's collaborators never used.
 
     A card may name the callee's class, its role, or any of its base classes in the
-    package. A collaborator missing from the card is reported by its role. Role cards
-    (`- Kind: role`) are not checked: their calls come from their players, which have
-    cards of their own."""
+    package. A collaborator missing from the card is reported by its role. A class
+    without a card of its own is checked against the card of its nearest base class
+    in the package that has one. Only object cards are checked: a role's calls come
+    from its players, and a module (`- Kind: module`) makes no calls between
+    objects that the tracer can see."""
     cards: dict[str, set[str]] = {}
     for card_file in card_files:
         text = Path(card_file).read_text()
-        roles = role_names(text)
+        kinds = card_kinds(text)
         cards.update({name: names for name, names in read_cards(text).items()
-                      if name not in roles})
+                      if kinds.get(name, "object") == "object"})
     used: dict[str, set[str]] = {name: set() for name in cards}
     missing: dict[str, set[str]] = {name: set() for name in cards}
     for edge in edges:
-        if edge.caller not in cards:
+        card = next((name for name in (edge.caller, *edge.caller_ancestors) if name in cards),
+                    None)
+        if card is None:
             continue
-        matches = cards[edge.caller] & {edge.callee, edge.role, *edge.ancestors}
+        matches = cards[card] & {edge.callee, edge.role, *edge.ancestors}
         if matches:
-            used[edge.caller] |= matches
+            used[card] |= matches
         else:
-            missing[edge.caller].add(edge.role)
+            missing[card].add(edge.role)
     report: dict[str, dict[str, list[str]]] = {}
     for name in sorted(cards):
         never_used = cards[name] - used[name]
@@ -190,17 +196,19 @@ def read_cards(text: str) -> dict[str, set[str]]:
     return cards
 
 
-def role_names(text: str) -> set[str]:
-    """The candidates whose cards say `- Kind: role`."""
-    roles: set[str] = set()
+def card_kinds(text: str) -> dict[str, str]:
+    """Map each candidate to the kind on its card (`- Kind: object`, `role` or
+    `module`), for the cards that give one."""
+    kinds: dict[str, str] = {}
     current = ""
     for line in text.splitlines():
         heading = re.match(r"##\s+Candidate:\s*(\w+)", line)
+        kind = re.match(r"-\s*Kind:\s*(\w+)", line)
         if heading:
             current = heading.group(1)
-        elif re.match(r"-\s*Kind:\s*role\b", line) and current:
-            roles.add(current)
-    return roles
+        elif kind and current:
+            kinds[current] = kind.group(1)
+    return kinds
 
 
 def _calling_frame() -> FrameType | None:
