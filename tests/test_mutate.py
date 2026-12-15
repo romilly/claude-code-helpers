@@ -202,3 +202,15 @@ def test_nested_arithmetic_gives_one_mutant_per_operator() -> None:
         (2, "def calc(a, b, c):\n    a -= b * c\n    return a"),
         (2, "def calc(a, b, c):\n    a += b / c\n    return a"),
     ))
+
+
+def test_arithmetic_inside_a_comparison_gives_a_mutant_for_each_operator() -> None:
+    source = "def check(a, b, c, d):\n    return a + b * c < d\n"
+
+    result = mutate.mutants(source, {2})
+
+    assert_that(list(result), contains_inanyorder(
+        (2, "def check(a, b, c, d):\n    return a + b * c >= d"),
+        (2, "def check(a, b, c, d):\n    return a - b * c < d"),
+        (2, "def check(a, b, c, d):\n    return a + b / c < d"),
+    ))
