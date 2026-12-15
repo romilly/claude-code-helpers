@@ -73,3 +73,25 @@ def test_comparison_on_changed_line_is_flipped() -> None:
     result = mutate.mutants(source, {2})
 
     assert_that(list(result), equal_to([(2, "def small(x):\n    return x >= 3")]))
+
+
+@pytest.mark.parametrize("operator, opposite", [
+    ("==", "!="),
+    ("!=", "=="),
+    ("<", ">="),
+    ("<=", ">"),
+    (">", "<="),
+    (">=", "<"),
+    ("in", "not in"),
+    ("not in", "in"),
+    ("is", "is not"),
+    ("is not", "is"),
+])
+def test_each_comparison_operator_is_flipped_to_its_opposite(
+        operator: str, opposite: str) -> None:
+    source = f"def check(a, b):\n    return a {operator} b\n"
+
+    result = mutate.mutants(source, {2})
+
+    assert_that(list(result),
+                equal_to([(2, f"def check(a, b):\n    return a {opposite} b")]))
