@@ -14,6 +14,8 @@ from tests.helpers import commit_all, git, load_script, write
 MUTATE_PATH = (Path(__file__).parents[1]
                / "resources" / "skills" / "tdd-pipeline" / "scripts" / "mutate.py")
 
+mutate = load_script("mutate", MUTATE_PATH)
+
 CODE = '''def grade(score: int) -> str:
     if score > 90:
         return "A"
@@ -49,7 +51,6 @@ def project(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
 
 def test_commit_that_changes_no_source_has_nothing_to_mutate_and_passes(
         project: Path) -> None:
-    mutate = load_script("mutate", MUTATE_PATH)
     write("README.md", "A demo project.\n")
     commit_all("Add a readme")
 
@@ -59,7 +60,6 @@ def test_commit_that_changes_no_source_has_nothing_to_mutate_and_passes(
 
 
 def test_source_with_no_mutation_sites_has_no_mutants() -> None:
-    mutate = load_script("mutate", MUTATE_PATH)
     source = 'GREETING = "hello"\nNAME = GREETING\n'
 
     result = mutate.mutants(source, {1, 2})
