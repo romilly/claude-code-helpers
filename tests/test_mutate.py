@@ -142,3 +142,21 @@ def test_arithmetic_operators_are_swapped(operator: str, swapped: str) -> None:
 
     assert_that(list(result),
                 equal_to([(2, f"def calc(a, b):\n    return a {swapped} b")]))
+
+
+@pytest.mark.parametrize("operator, swapped", [
+    ("%", "/"),
+    ("**", "*"),
+    ("<<", ">>"),
+    (">>", "<<"),
+    ("&", "|"),
+    ("|", "&"),
+    ("^", "&"),
+])
+def test_remaining_arithmetic_operators_are_swapped(operator: str, swapped: str) -> None:
+    source = f"def calc(a, b):\n    return a {operator} b\n"
+
+    result = mutate.mutants(source, {2})
+
+    assert_that(list(result),
+                equal_to([(2, f"def calc(a, b):\n    return a {swapped} b")]))
