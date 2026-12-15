@@ -7,7 +7,7 @@ runs the script's main() on it.
 from pathlib import Path
 
 import pytest
-from hamcrest import assert_that, equal_to
+from hamcrest import assert_that, empty, equal_to
 
 from tests.helpers import commit_all, git, load_script, write
 
@@ -56,3 +56,12 @@ def test_commit_that_changes_no_source_has_nothing_to_mutate_and_passes(
     status = mutate.main([])
 
     assert_that(status, equal_to(0))
+
+
+def test_source_with_no_mutation_sites_has_no_mutants() -> None:
+    mutate = load_script("mutate", MUTATE_PATH)
+    source = 'GREETING = "hello"\nNAME = GREETING\n'
+
+    result = mutate.mutants(source, {1, 2})
+
+    assert_that(list(result), empty())

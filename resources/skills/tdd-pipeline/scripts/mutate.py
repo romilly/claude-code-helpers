@@ -8,7 +8,11 @@ Ported from quality.py in romilly/opencode-tests.
 from __future__ import annotations
 
 import sys
-from collections.abc import Sequence
+from collections.abc import Iterable, Sequence
+
+
+def mutants(source: str, lines: set[int]) -> Iterable[tuple[int, str]]:
+    return []
 
 
 def main(argv: Sequence[str]) -> int:
