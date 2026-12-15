@@ -126,3 +126,19 @@ def test_chained_comparison_gives_one_mutant_per_operator_each_with_one_flip() -
         (2, "def check(a, b, c):\n    return a >= b < c"),
         (2, "def check(a, b, c):\n    return a < b >= c"),
     ]))
+
+
+@pytest.mark.parametrize("operator, swapped", [
+    ("+", "-"),
+    ("-", "+"),
+    ("*", "/"),
+    ("/", "*"),
+    ("//", "*"),
+])
+def test_arithmetic_operators_are_swapped(operator: str, swapped: str) -> None:
+    source = f"def calc(a, b):\n    return a {operator} b\n"
+
+    result = mutate.mutants(source, {2})
+
+    assert_that(list(result),
+                equal_to([(2, f"def calc(a, b):\n    return a {swapped} b")]))

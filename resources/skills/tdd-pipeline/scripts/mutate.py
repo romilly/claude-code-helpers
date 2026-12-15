@@ -15,9 +15,12 @@ _COMPARE: dict[type[ast.cmpop], type[ast.cmpop]] = {
     ast.Lt: ast.GtE, ast.GtE: ast.Lt, ast.Gt: ast.LtE, ast.LtE: ast.Gt,
     ast.Eq: ast.NotEq, ast.NotEq: ast.Eq, ast.In: ast.NotIn, ast.NotIn: ast.In,
     ast.Is: ast.IsNot, ast.IsNot: ast.Is}
+_ARITHMETIC: dict[type[ast.operator], type[ast.operator]] = {
+    ast.Add: ast.Sub, ast.Sub: ast.Add, ast.Mult: ast.Div, ast.Div: ast.Mult,
+    ast.FloorDiv: ast.Mult}
 
 
-def _touches(node: ast.Compare, lines: set[int]) -> bool:
+def _touches(node: ast.expr, lines: set[int]) -> bool:
     return bool(lines & set(range(node.lineno, (node.end_lineno or node.lineno) + 1)))
 
 
@@ -37,6 +40,14 @@ class _Mutator(ast.NodeTransformer):
                     self.hit_line = node.lineno
                     node.ops[i] = _COMPARE[type(op)]()
                 self.sites += 1
+        return self.generic_visit(node)
+
+    def visit_BinOp(self, node: ast.BinOp) -> ast.AST:
+        if type(node.op) in _ARITHMETIC and _touches(node, self.lines):
+            if self.sites == self.target:
+                self.hit_line = node.lineno
+                node.op = _ARITHMETIC[type(node.op)]()
+            self.sites += 1
         return self.generic_visit(node)
 
 
