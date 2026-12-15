@@ -52,14 +52,16 @@ class _Mutator(ast.NodeTransformer):
         return self.generic_visit(node)
 
     def visit_BinOp(self, node: ast.BinOp) -> ast.AST:
-        if type(node.op) in _ARITHMETIC and self._hit(node):
-            node.op = _ARITHMETIC[type(node.op)]()
+        self._swap_arithmetic(node)
         return self.generic_visit(node)
 
     def visit_AugAssign(self, node: ast.AugAssign) -> ast.AST:
+        self._swap_arithmetic(node)
+        return self.generic_visit(node)
+
+    def _swap_arithmetic(self, node: ast.BinOp | ast.AugAssign) -> None:
         if type(node.op) in _ARITHMETIC and self._hit(node):
             node.op = _ARITHMETIC[type(node.op)]()
-        return self.generic_visit(node)
 
 
 def mutants(source: str, lines: set[int]) -> Iterable[tuple[int, str]]:
