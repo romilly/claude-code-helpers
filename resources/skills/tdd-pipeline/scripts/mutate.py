@@ -33,21 +33,25 @@ class _Mutator(ast.NodeTransformer):
         self.sites = 0
         self.hit_line = 0
 
+    def _hit(self, node: ast.expr) -> bool:
+        """Count `node` as a site if it is on a changed line; True only for the targeted one."""
+        if not _touches(node, self.lines):
+            return False
+        hit = self.sites == self.target
+        if hit:
+            self.hit_line = node.lineno
+        self.sites += 1
+        return hit
+
     def visit_Compare(self, node: ast.Compare) -> ast.AST:
-        if _touches(node, self.lines):
-            for i, op in enumerate(node.ops):
-                if self.sites == self.target:
-                    self.hit_line = node.lineno
-                    node.ops[i] = _COMPARE[type(op)]()
-                self.sites += 1
+        for i, op in enumerate(node.ops):
+            if self._hit(node):
+                node.ops[i] = _COMPARE[type(op)]()
         return self.generic_visit(node)
 
     def visit_BinOp(self, node: ast.BinOp) -> ast.AST:
-        if type(node.op) in _ARITHMETIC and _touches(node, self.lines):
-            if self.sites == self.target:
-                self.hit_line = node.lineno
-                node.op = _ARITHMETIC[type(node.op)]()
-            self.sites += 1
+        if type(node.op) in _ARITHMETIC and self._hit(node):
+            node.op = _ARITHMETIC[type(node.op)]()
         return self.generic_visit(node)
 
 
