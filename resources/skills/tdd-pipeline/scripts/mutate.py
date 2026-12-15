@@ -7,12 +7,24 @@ Ported from quality.py in romilly/opencode-tests.
 
 from __future__ import annotations
 
+import ast
 import sys
 from collections.abc import Iterable, Sequence
 
+_COMPARE: dict[type[ast.cmpop], type[ast.cmpop]] = {
+    ast.Lt: ast.GtE, ast.GtE: ast.Lt, ast.Gt: ast.LtE, ast.LtE: ast.Gt,
+    ast.Eq: ast.NotEq, ast.NotEq: ast.Eq, ast.In: ast.NotIn, ast.NotIn: ast.In,
+    ast.Is: ast.IsNot, ast.IsNot: ast.Is}
+
 
 def mutants(source: str, lines: set[int]) -> Iterable[tuple[int, str]]:
-    return []
+    result: list[tuple[int, str]] = []
+    tree = ast.parse(source)
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Compare):
+            node.ops = [_COMPARE[type(op)]() for op in node.ops]
+            result.append((node.lineno, ast.unparse(tree)))
+    return result
 
 
 def main(argv: Sequence[str]) -> int:

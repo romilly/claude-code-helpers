@@ -65,3 +65,11 @@ def test_source_with_no_mutation_sites_has_no_mutants() -> None:
     result = mutate.mutants(source, {1, 2})
 
     assert_that(list(result), empty())
+
+
+def test_comparison_on_changed_line_is_flipped() -> None:
+    source = "def small(x):\n    return x < 3\n"
+
+    result = mutate.mutants(source, {2})
+
+    assert_that(list(result), equal_to([(2, "def small(x):\n    return x >= 3")]))
