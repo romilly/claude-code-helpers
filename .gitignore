@@ -139,3 +139,6 @@ Link.md
 # claude.ai skill sync output, when ~/.claude/skills links here
 resources/skills/synced/
 resources/skills/.trash/
+
+# TDD pipeline handoff files
+.pipeline/
