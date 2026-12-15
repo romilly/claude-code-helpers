@@ -29,9 +29,9 @@ Check the changed files, and the code they touch, against:
 
 Also report a bug if you see one, with the input that triggers it.
 
-Read `.pipeline/PLAN.md` before reviewing. It records decisions the owner has made
-and items deliberately deferred. Don't report something the plan records as decided
-or deferred. If you think a recorded decision is wrong, say so once, in a separate
+Read `.pipeline/PLAN.md` before reviewing, and `.arch/decisions.md` if it exists. They
+record decisions the owner has made and items deliberately deferred. Don't report something they record as decided or
+deferred. If you think a recorded decision is wrong, say so once, in a separate
 finding labelled as disagreeing with that decision, and give evidence the plan
 doesn't already account for.
 

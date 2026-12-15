@@ -10,7 +10,7 @@ you make the decisions. The pipeline is experimental: see
 
 - Link the agents into `~/.claude/agents` (see [Installation](../installation.md)). Check
   that `/agents` lists `tdd-test-writer`, `tdd-implementer`, `hex-reviewer`,
-  `spec-reviewer` and `tdd-refactorer`.
+  `spec-reviewer`, `tdd-refactorer` and `arch-reviewer`.
 - The project's venv needs `pytest`, `pyright`, `ruff` and `import-linter`.
 - Commit or stash any work in progress.
 
@@ -40,7 +40,9 @@ you make the decisions. The pipeline is experimental: see
 - **Accidental green or unexpected red:** the new test passed at once, or failed in a way
   nobody predicted. That usually means the plan needs changing.
 - **Finished:** after the last test, `spec-reviewer` checks the whole feature against the
-  plan, and Claude reports the commits it made.
+  plan, and `arch-reviewer` updates the project's architecture record in `.arch/` (see
+  [Keep an architecture record](keep-an-architecture-record.md)). Claude shows you what
+  changed, commits `.arch/` if you approve, and reports the commits it made.
 
 ---
 

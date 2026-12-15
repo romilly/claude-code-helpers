@@ -107,6 +107,10 @@ Adapted from HTTP4py's CLAUDE.md.
 
 When planning or architecting a project, use /hexagonal
 
+If the project has an `.arch/` folder, it is the project's architecture record (see
+/arch-sync): read `.arch/decisions.md` before planning, and don't add to anything listed
+in `.arch/drift.md` without saying so.
+
 ## Project Commands
 
 The project's virtual environment is activated automatically by a startup hook — no manual activation needed.

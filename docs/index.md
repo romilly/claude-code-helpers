@@ -19,6 +19,7 @@ optional multi-agent TDD pipeline.
 
 - [Refactor with a written plan](how-to/refactor-with-a-plan.md)
 - [Run the TDD pipeline](how-to/run-the-tdd-pipeline.md)
+- [Keep an architecture record](how-to/keep-an-architecture-record.md)
 - [Use these instructions with OpenCode](how-to/use-with-opencode.md)
 
 ## Reference

@@ -16,7 +16,7 @@ itself is the authority.
 | What to Test (and What Not To) | Test domain rules, edge cases, contracts and state changes. Don't test dataclasses, language features, private methods, types pyright already checks, or "smoke tests" |
 | Type Annotations | Full annotations and return types; pyright strict; `other: object` in `__eq__` |
 | Planning | Read any skill a task involves before writing a plan |
-| Architecture | Use `/hexagonal` when planning or architecting |
+| Architecture | Use `/hexagonal` when planning or architecting; respect `.arch/decisions.md` and `.arch/drift.md` if the project has them |
 | Project Commands | Installing with `uv pip`, running pytest and coverage |
 | Testing Structure | Tests in `tests/`, test data in `tests/data/`, output in `tests/output/` |
 | Key Dependencies | pytest, coverage, pyright, PyHamcrest |

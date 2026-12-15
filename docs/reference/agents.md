@@ -12,6 +12,7 @@ the session's model.
 | `hex-reviewer` | Review | Sonnet | Read, Grep, Glob | the commit, `PLAN.md` | findings on architecture and test value |
 | `spec-reviewer` | Review | Sonnet | Read, Grep, Glob | the commit, its `[TEST]` line, `PLAN.md` | findings on scope: no more and no less than the test asked |
 | `tdd-refactorer` | Refactor | Sonnet | Read, Grep, Glob, Write, Edit, Bash | `REVIEW.md` and your choices | the chosen refactorings, keeping everything green |
+| `arch-reviewer` | After the last test | Sonnet | Read, Grep, Glob, Write, Edit, Bash | the whole project, the feature's commits, `PLAN.md`, `.arch/` | an updated `.arch/` record and a short report; never source code |
 
 The two reviewers run in parallel and have no shell, so the conductor gives them the diff.
 

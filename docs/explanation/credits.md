@@ -53,6 +53,9 @@ These instructions build on other people's ideas and work.
   check, predicted failures and simplify step in the TDD pipeline.
 - **Matt Pocock's [skills](https://github.com/mattpocock/skills)**: agreeing seams first,
   the tautological-test check and the separate spec reviewer in the TDD pipeline.
+- **[VibeArch](https://github.com/stigmergist/VibeArch)** (stigmergist): the idea behind
+  the `arch-sync` skill, of reading the architecture back from the code into a living
+  record and using the drift to choose the next change.
 - **Anthropic's guide to building skills for Claude**: the basis of the
   [Building Skills for Claude](../course/building-skills-for-claude.md) course.
 - **The [Divio documentation system](https://docs.divio.com/documentation-system/)**: the

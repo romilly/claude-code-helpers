@@ -17,6 +17,7 @@ when you type its name as a slash command, or when your request matches its desc
 | `/five-whys` | Finding the root cause of a defect after it has been fixed | — |
 | `/tdd-pipeline` | Building a planned feature as TDD cycles run by subagents (experimental) | the [agents](agents.md); `pytest`, `pyright`, `ruff`, `import-linter` |
 | `/rdd` | Responsibility-driven design: deciding which objects know, do and decide what, with CRC cards, role stereotypes and a chosen control style, before writing the test list | Python 3.12+ for the collaboration tracer |
+| `/arch-sync` | Reading back the architecture the code has, recording drift from the intended one in `.arch/`, and ranking what to fix next (experimental) | Python 3.10+ for the import graph; optionally `import-linter` |
 | `/project-docs` | Writing, restructuring or auditing a project's README and documentation | — |
 
 Every Python project these skills are used in also needs what the
@@ -31,6 +32,11 @@ The `rdd` skill has:
 - `assets/crc-template.md`: the format of a card file.
 - `scripts/trace_collaborations.py`: records which classes call which while the tests
   run, and compares that with the cards.
+
+The `arch-sync` skill has:
+
+- `scripts/import_graph.py`: prints a Mermaid diagram of which components import which,
+  and the third-party packages each one imports.
 
 The `refactoring` skill has more files than its `SKILL.md`:
 

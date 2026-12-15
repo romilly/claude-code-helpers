@@ -33,7 +33,7 @@ the agents link if you don't want it.
 ## 3. Check it worked
 
 Start Claude Code in any folder and type `/`. The skills, such as `/hexagonal` and
-`/refactoring`, appear in the list. `/agents` lists the five pipeline agents.
+`/refactoring`, appear in the list. `/agents` lists the six pipeline agents.
 
 ## Notes
 

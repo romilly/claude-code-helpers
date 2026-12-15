@@ -36,7 +36,10 @@ contains `.pipeline/` before you start.
 
 ## Before the first cycle (with the user)
 
-1. Read the `hexagonal` skill. Agree the use case with the user, in plan mode.
+1. Read the `hexagonal` skill, and `.arch/decisions.md`, `.arch/drift.md` and
+   `.arch/next-steps.md` if the project has them (see the `arch-sync` skill). Agree the
+   use case with the user, in plan mode. If the feature touches a component with open
+   drift, say so: the user may want to fix it first, or include the fix in the plan.
 2. **Agree the seams.** List the ports (and, for the walking skeleton, the end-to-end
    entry point) that tests will exercise, each with one line on what testing there
    catches and what it misses. No test is planned at a seam the user hasn't agreed.
@@ -146,7 +149,17 @@ Take the first unchecked test in `PLAN.md`. Stop the pipeline whenever
 
 ## Stopping
 
-Stop after the last test, or whenever the user says so. Before finishing, ask
-`spec-reviewer` to check the whole feature against `PLAN.md` for behaviour with no test
-and faked values no test has forced to be general. Report the commits made, anything in
-`BLOCKED.md`, and the usage figures from `/usage` if the user asks for them.
+Stop after the last test, or whenever the user says so. Before finishing:
+
+1. Ask `spec-reviewer` to check the whole feature against `PLAN.md` for behaviour with
+   no test and faked values no test has forced to be general.
+2. **Architecture sync.** Start `arch-reviewer` with the project root, the package
+   name, the feature's commit range (from the commit before the first cycle to
+   `HEAD`) and the path to `PLAN.md`. It updates `.arch/` and reports. Show the user
+   its report and `git diff -- .arch/`. With the user's approval, record any proposed
+   decisions they accept in `.arch/decisions.md` and commit `.arch/` as
+   `Architecture sync: <one line>`. New drift isn't fixed now: it waits in
+   `next-steps.md` for the user to plan.
+
+Report the commits made, anything in `BLOCKED.md`, and the usage figures from `/usage`
+if the user asks for them.
