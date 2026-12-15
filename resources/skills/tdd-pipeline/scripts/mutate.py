@@ -17,11 +17,15 @@ _COMPARE: dict[type[ast.cmpop], type[ast.cmpop]] = {
     ast.Is: ast.IsNot, ast.IsNot: ast.Is}
 
 
+def _touches(node: ast.Compare, lines: set[int]) -> bool:
+    return bool(lines & set(range(node.lineno, (node.end_lineno or node.lineno) + 1)))
+
+
 def mutants(source: str, lines: set[int]) -> Iterable[tuple[int, str]]:
     result: list[tuple[int, str]] = []
     tree = ast.parse(source)
     for node in ast.walk(tree):
-        if isinstance(node, ast.Compare) and lines & set(range(node.lineno, (node.end_lineno or node.lineno) + 1)):
+        if isinstance(node, ast.Compare) and _touches(node, lines):
             node.ops = [_COMPARE[type(op)]() for op in node.ops]
             result.append((node.lineno, ast.unparse(tree)))
     return result
