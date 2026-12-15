@@ -32,10 +32,11 @@ class _Mutator(ast.NodeTransformer):
 
     def visit_Compare(self, node: ast.Compare) -> ast.AST:
         if _touches(node, self.lines):
-            if self.sites == self.target:
-                self.hit_line = node.lineno
-                node.ops = [_COMPARE[type(op)]() for op in node.ops]
-            self.sites += 1
+            for i, op in enumerate(node.ops):
+                if self.sites == self.target:
+                    self.hit_line = node.lineno
+                    node.ops[i] = _COMPARE[type(op)]()
+                self.sites += 1
         return self.generic_visit(node)
 
 

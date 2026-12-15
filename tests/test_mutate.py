@@ -115,3 +115,14 @@ def test_each_mutation_site_gives_its_own_mutant() -> None:
         (2, "def check(a, b):\n    x = a >= b\n    y = a == b\n    return x"),
         (3, "def check(a, b):\n    x = a < b\n    y = a != b\n    return x"),
     ]))
+
+
+def test_chained_comparison_gives_one_mutant_per_operator_each_with_one_flip() -> None:
+    source = "def check(a, b, c):\n    return a < b < c\n"
+
+    result = mutate.mutants(source, {2})
+
+    assert_that(list(result), equal_to([
+        (2, "def check(a, b, c):\n    return a >= b < c"),
+        (2, "def check(a, b, c):\n    return a < b >= c"),
+    ]))
