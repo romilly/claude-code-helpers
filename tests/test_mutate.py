@@ -183,3 +183,11 @@ def test_augmented_assignments_are_swapped(operator: str, swapped: str) -> None:
 
     assert_that(list(result), equal_to(
         [(2, f"def calc(a, b):\n    a {swapped} b\n    return a")]))
+
+
+def test_arithmetic_on_unchanged_line_is_left_alone() -> None:
+    source = "def calc(a, b):\n    return a + b\n"
+
+    result = mutate.mutants(source, {1})
+
+    assert_that(list(result), empty())
