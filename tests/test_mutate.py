@@ -7,7 +7,7 @@ runs the script's main() on it.
 from pathlib import Path
 
 import pytest
-from hamcrest import assert_that, empty, equal_to
+from hamcrest import assert_that, contains_inanyorder, empty, equal_to
 
 from tests.helpers import commit_all, git, load_script, write
 
@@ -191,3 +191,14 @@ def test_arithmetic_on_unchanged_line_is_left_alone() -> None:
     result = mutate.mutants(source, {1})
 
     assert_that(list(result), empty())
+
+
+def test_nested_arithmetic_gives_one_mutant_per_operator() -> None:
+    source = "def calc(a, b, c):\n    a += b * c\n    return a\n"
+
+    result = mutate.mutants(source, {2})
+
+    assert_that(list(result), contains_inanyorder(
+        (2, "def calc(a, b, c):\n    a -= b * c\n    return a"),
+        (2, "def calc(a, b, c):\n    a += b / c\n    return a"),
+    ))
