@@ -95,3 +95,12 @@ def test_comparison_on_unchanged_line_is_left_alone() -> None:
     result = mutate.mutants(source, {1})
 
     assert_that(list(result), empty())
+
+
+def test_comparison_spanning_a_changed_line_is_mutated() -> None:
+    source = "def check(a, b):\n    return (a\n            < b)\n"
+
+    result = mutate.mutants(source, {3})
+
+    assert_that(list(result),
+                equal_to([(2, "def check(a, b):\n    return a >= b")]))
