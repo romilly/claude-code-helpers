@@ -21,13 +21,18 @@ def _touches(node: ast.Compare, lines: set[int]) -> bool:
     return bool(lines & set(range(node.lineno, (node.end_lineno or node.lineno) + 1)))
 
 
+def _sites(tree: ast.AST, lines: set[int]) -> list[ast.Compare]:
+    return [node for node in ast.walk(tree)
+            if isinstance(node, ast.Compare) and _touches(node, lines)]
+
+
 def mutants(source: str, lines: set[int]) -> Iterable[tuple[int, str]]:
     result: list[tuple[int, str]] = []
-    tree = ast.parse(source)
-    for node in ast.walk(tree):
-        if isinstance(node, ast.Compare) and _touches(node, lines):
-            node.ops = [_COMPARE[type(op)]() for op in node.ops]
-            result.append((node.lineno, ast.unparse(tree)))
+    for index in range(len(_sites(ast.parse(source), lines))):
+        tree = ast.parse(source)
+        node = _sites(tree, lines)[index]
+        node.ops = [_COMPARE[type(op)]() for op in node.ops]
+        result.append((node.lineno, ast.unparse(tree)))
     return result
 
 

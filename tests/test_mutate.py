@@ -104,3 +104,14 @@ def test_comparison_spanning_a_changed_line_is_mutated() -> None:
 
     assert_that(list(result),
                 equal_to([(2, "def check(a, b):\n    return a >= b")]))
+
+
+def test_each_mutation_site_gives_its_own_mutant() -> None:
+    source = "def check(a, b):\n    x = a < b\n    y = a == b\n    return x\n"
+
+    result = mutate.mutants(source, {2, 3})
+
+    assert_that(list(result), equal_to([
+        (2, "def check(a, b):\n    x = a >= b\n    y = a == b\n    return x"),
+        (3, "def check(a, b):\n    x = a < b\n    y = a != b\n    return x"),
+    ]))
