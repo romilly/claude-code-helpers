@@ -22,7 +22,7 @@ _ARITHMETIC: dict[type[ast.operator], type[ast.operator]] = {
     ast.BitOr: ast.BitAnd, ast.BitXor: ast.BitAnd}
 
 
-def _touches(node: ast.expr, lines: set[int]) -> bool:
+def _touches(node: ast.expr | ast.stmt, lines: set[int]) -> bool:
     return bool(lines & set(range(node.lineno, (node.end_lineno or node.lineno) + 1)))
 
 
@@ -35,7 +35,7 @@ class _Mutator(ast.NodeTransformer):
         self.sites = 0
         self.hit_line = 0
 
-    def _hit(self, node: ast.expr) -> bool:
+    def _hit(self, node: ast.expr | ast.stmt) -> bool:
         """Count `node` as a site if it is on a changed line; True only for the targeted one."""
         if not _touches(node, self.lines):
             return False
@@ -52,6 +52,11 @@ class _Mutator(ast.NodeTransformer):
         return self.generic_visit(node)
 
     def visit_BinOp(self, node: ast.BinOp) -> ast.AST:
+        if type(node.op) in _ARITHMETIC and self._hit(node):
+            node.op = _ARITHMETIC[type(node.op)]()
+        return self.generic_visit(node)
+
+    def visit_AugAssign(self, node: ast.AugAssign) -> ast.AST:
         if type(node.op) in _ARITHMETIC and self._hit(node):
             node.op = _ARITHMETIC[type(node.op)]()
         return self.generic_visit(node)

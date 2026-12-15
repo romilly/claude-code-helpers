@@ -168,3 +168,18 @@ def test_matrix_multiplication_is_left_alone() -> None:
     result = mutate.mutants(source, {2})
 
     assert_that(list(result), empty())
+
+
+@pytest.mark.parametrize("operator, swapped", [
+    ("+=", "-="),
+    ("*=", "/="),
+    ("//=", "*="),
+    ("|=", "&="),
+])
+def test_augmented_assignments_are_swapped(operator: str, swapped: str) -> None:
+    source = f"def calc(a, b):\n    a {operator} b\n    return a\n"
+
+    result = mutate.mutants(source, {2})
+
+    assert_that(list(result), equal_to(
+        [(2, f"def calc(a, b):\n    a {swapped} b\n    return a")]))
