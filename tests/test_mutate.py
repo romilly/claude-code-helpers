@@ -87,3 +87,11 @@ def test_each_comparison_operator_is_flipped_to_its_opposite(
 
     assert_that(list(result),
                 equal_to([(2, f"def check(a, b):\n    return a {opposite} b")]))
+
+
+def test_comparison_on_unchanged_line_is_left_alone() -> None:
+    source = "def check(a, b):\n    return a < b\n"
+
+    result = mutate.mutants(source, {1})
+
+    assert_that(list(result), empty())

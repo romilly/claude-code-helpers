@@ -21,7 +21,7 @@ def mutants(source: str, lines: set[int]) -> Iterable[tuple[int, str]]:
     result: list[tuple[int, str]] = []
     tree = ast.parse(source)
     for node in ast.walk(tree):
-        if isinstance(node, ast.Compare):
+        if isinstance(node, ast.Compare) and node.lineno in lines:
             node.ops = [_COMPARE[type(op)]() for op in node.ops]
             result.append((node.lineno, ast.unparse(tree)))
     return result
