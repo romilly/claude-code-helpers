@@ -4,13 +4,12 @@ Each test builds a small git project in a temporary directory, commits a change,
 runs the script's main() on it.
 """
 
-import importlib.util
-import subprocess
 from pathlib import Path
-from types import ModuleType
 
 import pytest
 from hamcrest import assert_that, equal_to
+
+from tests.helpers import commit_all, git, load_script, write
 
 MUTATE_PATH = (Path(__file__).parents[1]
                / "resources" / "skills" / "tdd-pipeline" / "scripts" / "mutate.py")
@@ -33,28 +32,6 @@ def test_a() -> None:
 '''
 
 
-def load_mutate() -> ModuleType:
-    spec = importlib.util.spec_from_file_location("mutate", MUTATE_PATH)
-    assert spec is not None and spec.loader is not None
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
-
-
-def git(*args: str) -> None:
-    subprocess.run(["git", "-c", "user.name=Test", "-c", "user.email=test@example.com",
-                    *args], check=True, capture_output=True)
-
-
-def commit_all(message: str) -> None:
-    git("add", "-A")
-    git("commit", "-q", "-m", message)
-
-
-def write(path: str, text: str) -> None:
-    Path(path).write_text(text)
-
-
 @pytest.fixture
 def project(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     """A green project with one committed history entry, ready for a second commit."""
@@ -72,7 +49,7 @@ def project(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
 
 def test_commit_that_changes_no_source_has_nothing_to_mutate_and_passes(
         project: Path) -> None:
-    mutate = load_mutate()
+    mutate = load_script("mutate", MUTATE_PATH)
     write("README.md", "A demo project.\n")
     commit_all("Add a readme")
 

@@ -4,14 +4,13 @@ Each test builds a small git project in a temporary directory, records and tags 
 baseline, makes a change, and checks the gate's verdict.
 """
 
-import importlib.util
 import os
-import subprocess
 from pathlib import Path
-from types import ModuleType
 
 import pytest
 from hamcrest import assert_that, contains_string
+
+from tests.helpers import commit_all, git, load_script, write
 
 GATE_PATH = (Path(__file__).parents[1]
              / "resources" / "skills" / "refactoring" / "scripts" / "gate.py")
@@ -49,29 +48,7 @@ def test_c() -> None:
 '''
 
 
-def load_gate() -> ModuleType:
-    spec = importlib.util.spec_from_file_location("gate", GATE_PATH)
-    assert spec is not None and spec.loader is not None
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
-
-
-gate = load_gate()
-
-
-def git(*args: str) -> None:
-    subprocess.run(["git", "-c", "user.name=Test", "-c", "user.email=test@example.com",
-                    *args], check=True, capture_output=True)
-
-
-def commit_all(message: str) -> None:
-    git("add", "-A")
-    git("commit", "-q", "-m", message)
-
-
-def write(path: str, text: str) -> None:
-    Path(path).write_text(text)
+gate = load_script("gate", GATE_PATH)
 
 
 @pytest.fixture

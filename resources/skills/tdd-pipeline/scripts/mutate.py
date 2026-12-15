@@ -1,6 +1,6 @@
 """Mutation check for the lines the last commit changed.
 
-Usage: python mutate.py [--timeout SECONDS]
+Usage: python mutate.py
 
 Ported from quality.py in romilly/opencode-tests.
 """
