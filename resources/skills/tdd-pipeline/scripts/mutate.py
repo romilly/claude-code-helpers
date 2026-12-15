@@ -21,18 +21,32 @@ def _touches(node: ast.Compare, lines: set[int]) -> bool:
     return bool(lines & set(range(node.lineno, (node.end_lineno or node.lineno) + 1)))
 
 
-def _sites(tree: ast.AST, lines: set[int]) -> list[ast.Compare]:
-    return [node for node in ast.walk(tree)
-            if isinstance(node, ast.Compare) and _touches(node, lines)]
+class _Mutator(ast.NodeTransformer):
+    """Counts mutation sites in visiting order, and mutates only the one numbered `target`."""
+
+    def __init__(self, target: int, lines: set[int]) -> None:
+        self.target = target
+        self.lines = lines
+        self.sites = 0
+        self.hit_line = 0
+
+    def visit_Compare(self, node: ast.Compare) -> ast.AST:
+        if _touches(node, self.lines):
+            if self.sites == self.target:
+                self.hit_line = node.lineno
+                node.ops = [_COMPARE[type(op)]() for op in node.ops]
+            self.sites += 1
+        return self.generic_visit(node)
 
 
 def mutants(source: str, lines: set[int]) -> Iterable[tuple[int, str]]:
+    count = _Mutator(-1, lines)
+    count.visit(ast.parse(source))
     result: list[tuple[int, str]] = []
-    for index in range(len(_sites(ast.parse(source), lines))):
-        tree = ast.parse(source)
-        node = _sites(tree, lines)[index]
-        node.ops = [_COMPARE[type(op)]() for op in node.ops]
-        result.append((node.lineno, ast.unparse(tree)))
+    for target in range(count.sites):
+        mutator = _Mutator(target, lines)
+        mutated = mutator.visit(ast.parse(source))
+        result.append((mutator.hit_line, ast.unparse(ast.fix_missing_locations(mutated))))
     return result
 
 
