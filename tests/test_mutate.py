@@ -160,3 +160,11 @@ def test_remaining_arithmetic_operators_are_swapped(operator: str, swapped: str)
 
     assert_that(list(result),
                 equal_to([(2, f"def calc(a, b):\n    return a {swapped} b")]))
+
+
+def test_matrix_multiplication_is_left_alone() -> None:
+    source = "def calc(a, b):\n    return a @ b\n"
+
+    result = mutate.mutants(source, {2})
+
+    assert_that(list(result), empty())
