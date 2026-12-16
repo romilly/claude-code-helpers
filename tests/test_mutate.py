@@ -7,7 +7,7 @@ runs the script's main() on it.
 from pathlib import Path
 
 import pytest
-from hamcrest import assert_that, contains_inanyorder, empty, equal_to
+from hamcrest import assert_that, contains_inanyorder, contains_string, empty, equal_to
 
 from tests.helpers import commit_all, git, load_script, write
 
@@ -57,6 +57,22 @@ def test_commit_that_changes_no_source_has_nothing_to_mutate_and_passes(
     status = mutate.main([])
 
     assert_that(status, equal_to(0))
+
+
+def test_mutant_the_tests_miss_is_listed_and_fails_the_run(
+        project: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    write("src/demo/calc.py", CODE + (
+        "\n"
+        "def is_adult(age: int, limit: int) -> bool:\n"
+        "    return (age  # years\n"
+        "            >= limit)\n"))
+    commit_all("Add is_adult")
+
+    status = mutate.main([])
+
+    assert_that(status, equal_to(1))
+    assert_that(capsys.readouterr().out, contains_string(
+        "src/demo/calc.py:7: return (age  # years  ->  return age < limit\n"))
 
 
 def test_source_with_no_mutation_sites_has_no_mutants() -> None:

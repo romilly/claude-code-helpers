@@ -120,7 +120,7 @@ report them, don't block).
 - [x] [TEST] Booleans are flipped, not incremented
 - [x] [TEST] Floats are incremented too
 - [x] [TEST] Float too large to change when incremented gives no mutant (`1e16`: `1e16 + 1 == 1e16`, so the mutant would equal the original and show as a false survivor)
-- [ ] [TEST] Mutant the tests miss is listed with file, line, old and new text, and fails the run; the old text is the original line, comment and formatting kept; a node spanning several lines is reported at its first line (seam 2)
+- [x] [TEST] Mutant the tests miss is listed with file, line, old and new text, and fails the run; the old text is the original line, comment and formatting kept; a node spanning several lines is reported at its first line (seam 2)
 - [ ] [TEST] Mutant the tests catch is not listed (seam 2)
 - [ ] [TEST] Only lines the last commit changed are mutated (an older, weakly tested line isn't reported) (seam 2)
 - [ ] [TEST] Changes outside src/ are not mutated (seam 2)
