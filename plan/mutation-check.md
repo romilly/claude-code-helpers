@@ -104,6 +104,9 @@ report them, don't block).
 
 - [x] [TEST] `and` and `or` are swapped
 - [x] [TEST] Nested boolean operators (`a and (b or c)`) give one mutant per operator (passes on arrival; prove by dropping `generic_visit` from `visit_BoolOp`)
+
+  Proof run by the conductor after committing bcb5a06: with `visit_BoolOp` returning the node without `generic_visit`, only this test failed; restored, 39 passed.
+
 - [ ] [TEST] `not` is dropped
 - [ ] [TEST] Numbers are incremented
 - [ ] [TEST] Booleans are flipped, not incremented
