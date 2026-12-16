@@ -10,7 +10,7 @@ the session's model.
 | `tdd-test-writer` | Red | Sonnet | Read, Grep, Glob, Write, Edit, Bash | the plan, one `[TEST]` line, existing tests and fakes | one failing test, staged; `prediction.md` |
 | `tdd-implementer` | Green | Sonnet | Read, Grep, Glob, Write, Edit, Bash | the staged test | minimal production code, then simplified; never tests |
 | `hex-reviewer` | Review | Sonnet | Read, Grep, Glob | the commit, the plan | findings on architecture and test value |
-| `spec-reviewer` | Review | Sonnet | Read, Grep, Glob | the commit, its `[TEST]` line, the plan | findings on scope: no more and no less than the test asked |
+| `spec-reviewer` | Review | Sonnet | Read, Grep, Glob | the commit, its `[TEST]` line, the plan | findings on scope (no more and no less than the test asked) and on new code no test pins |
 | `tdd-refactorer` | Refactor | Sonnet | Read, Grep, Glob, Write, Edit, Bash | `REVIEW.md` and your choices | the chosen refactorings, keeping everything green |
 
 The two reviewers run in parallel and have no shell, so the conductor gives them the diff.

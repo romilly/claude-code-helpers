@@ -19,6 +19,12 @@ Check:
 - **Nothing extra.** Is there production code no test demands: branches, parameters,
   error handling or generality beyond what the tests so far require? Anything that
   belongs to a later `[TEST]` line should be listed as premature.
+- **Every decision is pinned.** Mutate the new production code in your head, as a
+  mutation tester would. For each condition, guard, branch, operator, constant and
+  call the commit added, ask what happens if it is deleted, negated or swapped
+  (`<` for `<=`, `and` for `or`, `+ 1` dropped, a recursive or `visit` call removed).
+  Name the test that would then fail. If no test would, say so, and propose a
+  `[TEST]` line that would.
 - **Nothing missing.** Did this cycle reveal behaviour that isn't on the list (a case
   the code had to handle, an error it can now raise)? Propose it as a new `[TEST]`
   line.

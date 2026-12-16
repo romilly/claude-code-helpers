@@ -49,6 +49,22 @@ the pipeline stops and shows you, rather than carrying on with a wrong plan.
 An import-linter contract makes the main architecture rule mechanical: the domain and ports
 may not import adapters.
 
+## Why there's no mutation testing
+
+A mutation tester changes the new code one small step at a time (`<` to `<=`, `and` to
+`or`, a call removed) and reruns the tests. A change no test notices marks code that no
+test needs. That's a gap worth finding, but the pipeline finds it a cheaper way: the spec
+reviewer is told to make the same changes in its head. For each condition, operator,
+constant and call a commit adds, it names the test that would fail without it, or proposes
+one.
+
+Running real mutants was tried and set aside. It runs deliberately broken code on your
+machine. It assumes a `src/` layout and pytest. And if the project is installed in editable
+mode, the tests import the original code rather than the mutant, so every mutant survives
+and the report is wrong without saying so. On a trial feature, the reviewers found every
+gap of this kind by reading the code. The unfinished mutation check is kept on the
+`experimental/mutation-check` branch.
+
 ## What it costs
 
 Each cycle starts at least four subagents, each reading the files it needs, so a feature
