@@ -1,6 +1,6 @@
 ---
 name: tdd-pipeline
-description: Run a TDD feature as a pipeline of subagents (test writer, implementer, two reviewers, refactorer), one cycle per planned test, handing off through files in .pipeline/. Use when the user asks to run the pipeline, or to build a planned feature with the TDD agents.
+description: Run a TDD feature as a pipeline of subagents (test writer, implementer, two reviewers, refactorer), one cycle per planned test, handing off through a tracked plan and scratch files in .pipeline/. Use when the user asks to run the pipeline, or to build a planned feature with the TDD agents.
 ---
 
 # TDD Pipeline
@@ -25,10 +25,15 @@ handoff.
 
 ## Files
 
-All pipeline files live in `.pipeline/` at the project root. Make sure `.gitignore`
-contains `.pipeline/` before you start.
+**The plan** is a tracked file, `plan/<feature>.md` at the project root (in this skill,
+"the plan"). It holds the use case, the agreed seams, the ordered test list and the
+user's decisions, so it is committed: when the user approves it, and with every cycle
+that ticks a test or changes it. Pass its path to every subagent that reads it.
 
-- `.pipeline/PLAN.md`: the use case, the agreed seams, and the ordered test list.
+**The handoff files** are scratch data for one cycle. They live in `.pipeline/` at the
+project root, which must be in `.gitignore`; check that before you start. Never put the
+plan there.
+
 - `.pipeline/prediction.md`: the test writer's predicted failure for the current test.
 - `.pipeline/red.patch`: the test written in the current cycle, as staged.
 - `.pipeline/REVIEW.md`: both reviewers' findings for the current cycle.
@@ -42,8 +47,8 @@ contains `.pipeline/` before you start.
    catches and what it misses. No test is planned at a seam the user hasn't agreed.
    If it isn't obvious which objects should know, do or decide what, design them
    with the `rdd` skill first, and record each control centre's style in
-   `PLAN.md`.
-3. **Write the test list** in `PLAN.md`, one line per test, as `- [ ] [TEST] ...`.
+   the plan.
+3. **Write the test list** in the plan, one line per test, as `- [ ] [TEST] ...`.
    Name tests in domain language, describing behaviour, without articles:
    `Empty cart totals zero`, not `calculate_total returns 0 when the list is empty`.
 4. **Check completeness with ZOMBIES.** For each letter, name the test that covers it
@@ -93,6 +98,7 @@ contains `.pipeline/` before you start.
    Add any frameworks the domain must not import (e.g. `fastapi`, `sqlalchemy`) to
    `forbidden_modules`. Commit the contract with the user's approval.
 7. Don't start until the user has approved the seams, the list and the contract.
+   Then commit the plan.
 
 ## The checks
 
@@ -106,10 +112,10 @@ contains `.pipeline/` before you start.
 
 ## Each cycle
 
-Take the first unchecked test in `PLAN.md`. Stop the pipeline whenever
+Take the first unchecked test in the plan. Stop the pipeline whenever
 `.pipeline/BLOCKED.md` exists, and show it to the user.
 
-1. **Red.** Start `tdd-test-writer` with the test's line and the path to `PLAN.md`.
+1. **Red.** Start `tdd-test-writer` with the test's line and the path to the plan.
    Afterwards check:
    - `git diff --cached --name-only` lists only files under `tests/`;
    - `venv/bin/python -m pytest` fails on the new test, in the way
@@ -122,12 +128,12 @@ Take the first unchecked test in `PLAN.md`. Stop the pipeline whenever
    `git diff HEAD -- tests/ | cmp -s - .pipeline/red.patch` (the test is unchanged),
    then run the checks. If any fails, start `tdd-implementer` once more with the
    failing output. If it fails again, write `.pipeline/BLOCKED.md` and stop.
-3. **Commit** the test and the implementation together, with a message naming the
-   test. Tick it in `PLAN.md`.
+3. **Tick the test in the plan, then commit** the test, the implementation and the
+   plan together, with a message naming the test.
 4. **Review.** Start `hex-reviewer` and `spec-reviewer` together, in parallel. Give both
-   the commit hash, the output of `git show --stat HEAD`, the path to `PLAN.md`, and
+   the commit hash, the output of `git show --stat HEAD`, the path to the plan, and
    the production diff itself (neither reviewer has a shell, so neither can run
-   `git show`); give `spec-reviewer` the test's line from `PLAN.md` as well. Don't
+   `git show`); give `spec-reviewer` the test's line from the plan as well. Don't
    point the reviewers at other skills: their own definitions say what to check.
    Write both sets of findings to `.pipeline/REVIEW.md`, under separate headings.
 5. **Refactor (with the user).** First read the code and tests this cycle changed
@@ -139,7 +145,7 @@ Take the first unchecked test in `PLAN.md`. Stop the pipeline whenever
    the patch comparison in step 2 unless the user chose a test refactoring) and commit
    with a `Refactor:` message. If the user chooses none, go on.
 6. **New behaviour found** at any stage (by an agent, a reviewer or the user) goes into
-   `PLAN.md` as a new `[TEST]` line, placed by the ordering rule in step 5 of the
+   the plan as a new `[TEST]` line, placed by the ordering rule in step 5 of the
    planning, and the user confirms it before the next cycle. Code new behaviour only
    through Red.
 7. Go to the next test.
@@ -147,6 +153,6 @@ Take the first unchecked test in `PLAN.md`. Stop the pipeline whenever
 ## Stopping
 
 Stop after the last test, or whenever the user says so. Before finishing, ask
-`spec-reviewer` to check the whole feature against `PLAN.md` for behaviour with no test
+`spec-reviewer` to check the whole feature against the plan for behaviour with no test
 and faked values no test has forced to be general. Report the commits made, anything in
 `BLOCKED.md`, and the usage figures from `/usage` if the user asks for them.

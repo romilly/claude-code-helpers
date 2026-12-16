@@ -7,21 +7,23 @@ the session's model.
 
 | Agent | Stage | Model | Tools | Reads | Writes |
 | --- | --- | --- | --- | --- | --- |
-| `tdd-test-writer` | Red | Sonnet | Read, Grep, Glob, Write, Edit, Bash | `PLAN.md`, one `[TEST]` line, existing tests and fakes | one failing test, staged; `prediction.md` |
+| `tdd-test-writer` | Red | Sonnet | Read, Grep, Glob, Write, Edit, Bash | the plan, one `[TEST]` line, existing tests and fakes | one failing test, staged; `prediction.md` |
 | `tdd-implementer` | Green | Sonnet | Read, Grep, Glob, Write, Edit, Bash | the staged test | minimal production code, then simplified; never tests |
-| `hex-reviewer` | Review | Sonnet | Read, Grep, Glob | the commit, `PLAN.md` | findings on architecture and test value |
-| `spec-reviewer` | Review | Sonnet | Read, Grep, Glob | the commit, its `[TEST]` line, `PLAN.md` | findings on scope: no more and no less than the test asked |
+| `hex-reviewer` | Review | Sonnet | Read, Grep, Glob | the commit, the plan | findings on architecture and test value |
+| `spec-reviewer` | Review | Sonnet | Read, Grep, Glob | the commit, its `[TEST]` line, the plan | findings on scope: no more and no less than the test asked |
 | `tdd-refactorer` | Refactor | Sonnet | Read, Grep, Glob, Write, Edit, Bash | `REVIEW.md` and your choices | the chosen refactorings, keeping everything green |
 
 The two reviewers run in parallel and have no shell, so the conductor gives them the diff.
 
 ## Pipeline files
 
-All in `.pipeline/` at the project root, which should be in `.gitignore`.
+The plan, `plan/<feature>.md`, is tracked in git: it holds the use case, the agreed seams, the
+ordered test list and your decisions. The other files are scratch data for one cycle, in
+`.pipeline/` at the project root, which should be in `.gitignore`.
 
 | File | Contents |
 | --- | --- |
-| `PLAN.md` | The use case, the agreed seams and the ordered test list |
+| `plan/<feature>.md` | The use case, the agreed seams, the ordered test list and your decisions (tracked) |
 | `prediction.md` | How the test writer expects the current test to fail |
 | `red.patch` | The current cycle's test, as staged, used to check the implementer didn't change it |
 | `REVIEW.md` | Both reviewers' findings, and the conductor's own refactoring suggestions |

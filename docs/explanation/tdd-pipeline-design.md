@@ -35,7 +35,8 @@ judgement is in the conductor, and the routine work is done more cheaply in the 
 
 The conductor passes each subagent file paths and a sentence or two, never a summary of
 earlier work. Summaries lose detail and add the conductor's interpretation, but the files
-in `.pipeline/` say exactly what was agreed and what happened.
+(the tracked plan, and the scratch files in `.pipeline/`) say exactly what was agreed and
+what happened.
 
 ## Why planning is done with you
 

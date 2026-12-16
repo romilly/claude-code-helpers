@@ -33,8 +33,8 @@ report them, don't block).
 - **Safety (agreed 2026-12-16):** mutants are deliberately wrong programs nobody has
   reviewed, and the temp copy protects only `src/`, not the home directory, databases
   or the network. So:
-  - **Opt-in per project.** The conductor runs `mutate.py` only when the project's
-    PLAN.md turns it on (`Mutation check: on`). Otherwise it skips the step and notes
+  - **Opt-in per feature.** The conductor runs `mutate.py` only when the feature's
+    plan turns it on (`Mutation check: on`). Otherwise it skips the step and notes
     the skip in REVIEW.md. This is skill-doc work, not script work.
   - **Sandbox recommended, not enforced.** The skill says to run it only in a sandbox
     (a container or devcontainer, or Claude Code's sandboxed Bash) when the code touches
@@ -70,7 +70,7 @@ report them, don't block).
    diff parsing, the temp copy, the pytest runs, the report and the exit status.
    Slower: each mutant is a pytest run.
 
-## Test list (for `.pipeline/PLAN.md`)
+## Test list
 
 - [x] [TEST] Commit that changes no source has nothing to mutate and passes (seam 2: walking skeleton)
 - [x] [TEST] Source with no mutation sites has no mutants
@@ -125,7 +125,7 @@ tests (process group, `MUTATION_TESTING`) are further Exceptions.
 ## After the tests (docs, no TDD cycle)
 
 - [ ] `tdd-pipeline` SKILL.md: the mutation step after each green commit, run only when
-  PLAN.md says `Mutation check: on`; otherwise skipped and noted in REVIEW.md.
+  the plan says `Mutation check: on`; otherwise skipped and noted in REVIEW.md.
   Survivors go into REVIEW.md under "Surviving mutants".
 - [ ] `tdd-pipeline` SKILL.md: a safety section. Mutants are unreviewed wrong programs;
   the temp copy protects only `src/`. Run only in a sandbox when the code touches

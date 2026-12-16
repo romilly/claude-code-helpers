@@ -36,7 +36,7 @@
   <g text-anchor="middle" fill="#222">
     <text x="320" y="38">Agree use case, seams, test list</text>
     <text x="320" y="55">and import contract with you</text>
-    <text x="320" y="109">Take the next test from PLAN.md</text>
+    <text x="320" y="109">Take the next test from the plan</text>
     <text x="320" y="162">Red: test writer writes one</text>
     <text x="320" y="179">failing test and predicts the failure</text>
     <text x="320" y="245">Fails as predicted?</text>

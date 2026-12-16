@@ -24,13 +24,14 @@ you make the decisions. The pipeline is experimental: see
    - the test list, checked against ZOMBIES and ordered so that every test fails first;
    - an import-linter contract that stops the domain importing adapters.
 
-   It writes these to `.pipeline/PLAN.md` and won't start until you approve them.
+   It writes these to `plan/<feature>.md`, won't start until you approve them, then
+   commits the plan. Each cycle's commit includes the plan with that test ticked.
 3. **Let the cycles run.** For each test, a subagent writes the failing test, another makes
    it pass, and Claude commits. Two reviewers then check the commit in parallel.
 4. **Choose the refactorings.** After each cycle Claude shows you `.pipeline/REVIEW.md`.
    Choose any changes you want, or none. A subagent applies them and Claude commits them
    as `Refactor: ...`.
-5. **Confirm new tests.** If anyone finds new behaviour, Claude adds it to `PLAN.md` as a
+5. **Confirm new tests.** If anyone finds new behaviour, Claude adds it to the plan as a
    new test and asks you to confirm it before the next cycle.
 
 ## When it stops

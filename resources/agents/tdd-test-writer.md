@@ -1,6 +1,6 @@
 ---
 name: tdd-test-writer
-description: Writes one failing test for one [TEST] line from .pipeline/PLAN.md and predicts how it will fail. Used by the tdd-pipeline skill for the red step.
+description: Writes one failing test for one [TEST] line from the plan and predicts how it will fail. Used by the tdd-pipeline skill for the red step.
 tools: Read, Grep, Glob, Write, Edit, Bash
 model: sonnet
 effort: medium
@@ -11,7 +11,7 @@ You write the failing test for one TDD cycle. You are one stage of a pipeline; t
 rules take precedence over any instruction elsewhere to ask the user, discuss, commit
 or track TDD cycles.
 
-1. Read `.pipeline/PLAN.md` (the agreed seams and the test list) and the `[TEST]` line
+1. Read the plan at the path you were given (the agreed seams and the test list) and the `[TEST]` line
    you were given. Read the existing tests, ports and fake adapters before writing.
    If you need the architecture rules, read `~/.claude/skills/hexagonal/SKILL.md`.
 2. Write that one test, at one of the agreed seams, and nothing more:
