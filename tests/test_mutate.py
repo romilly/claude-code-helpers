@@ -238,3 +238,11 @@ def test_nested_boolean_operators_give_one_mutant_per_operator() -> None:
         (2, "def check(a, b, c):\n    return a or (b or c)"),
         (2, "def check(a, b, c):\n    return a and (b and c)"),
     ))
+
+
+def test_not_is_dropped() -> None:
+    source = "def check(a):\n    return not a\n"
+
+    result = mutate.mutants(source, {2})
+
+    assert_that(list(result), equal_to([(2, "def check(a):\n    return a")]))

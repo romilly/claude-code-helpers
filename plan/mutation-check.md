@@ -107,7 +107,7 @@ report them, don't block).
 
   Proof run by the conductor after committing bcb5a06: with `visit_BoolOp` returning the node without `generic_visit`, only this test failed; restored, 39 passed.
 
-- [ ] [TEST] `not` is dropped
+- [x] [TEST] `not` is dropped
 - [ ] [TEST] Numbers are incremented
 - [ ] [TEST] Booleans are flipped, not incremented
 - [ ] [TEST] Mutant the tests miss is listed with file, line, old and new text, and fails the run; the old text is the original line, comment and formatting kept; a node spanning several lines is reported at its first line (seam 2)
