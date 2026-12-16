@@ -112,7 +112,7 @@ report them, don't block).
 
   Proof run by the conductor after committing f61da85: with the `Not` check removed from `visit_UnaryOp`, only this test failed (all three operators); restored, 43 passed.
 
-- [ ] [TEST] `not` around a comparison (`not a < b`) gives two mutants, one dropping the `not` and one flipping the comparison (passes on arrival; prove by dropping `generic_visit` from `visit_UnaryOp`)
+- [x] [TEST] `not` around a comparison (`not a < b`) gives two mutants, one dropping the `not` and one flipping the comparison (passes on arrival; prove by dropping `generic_visit` from `visit_UnaryOp`)
 - [ ] [TEST] Numbers are incremented
 - [ ] [TEST] Booleans are flipped, not incremented
 - [ ] [TEST] Mutant the tests miss is listed with file, line, old and new text, and fails the run; the old text is the original line, comment and formatting kept; a node spanning several lines is reported at its first line (seam 2)

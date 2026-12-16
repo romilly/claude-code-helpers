@@ -255,3 +255,14 @@ def test_other_unary_operators_are_left_alone(operator: str) -> None:
     result = mutate.mutants(source, {2})
 
     assert_that(list(result), empty())
+
+
+def test_not_around_a_comparison_gives_a_mutant_for_each() -> None:
+    source = "def check(a, b):\n    return not a < b\n"
+
+    result = mutate.mutants(source, {2})
+
+    assert_that(list(result), contains_inanyorder(
+        (2, "def check(a, b):\n    return a < b"),
+        (2, "def check(a, b):\n    return not a >= b"),
+    ))
