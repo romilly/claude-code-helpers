@@ -109,6 +109,9 @@ report them, don't block).
 
 - [x] [TEST] `not` is dropped
 - [x] [TEST] Other unary operators (`-a`, `+a`, `~a`) are left alone (passes on arrival; prove by deleting the `isinstance` guard in `visit_UnaryOp`)
+
+  Proof run by the conductor after committing f61da85: with the `Not` check removed from `visit_UnaryOp`, only this test failed (all three operators); restored, 43 passed.
+
 - [ ] [TEST] `not` around a comparison (`not a < b`) gives two mutants, one dropping the `not` and one flipping the comparison (passes on arrival; prove by dropping `generic_visit` from `visit_UnaryOp`)
 - [ ] [TEST] Numbers are incremented
 - [ ] [TEST] Booleans are flipped, not incremented
