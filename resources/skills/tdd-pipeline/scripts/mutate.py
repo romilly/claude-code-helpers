@@ -59,6 +59,11 @@ class _Mutator(ast.NodeTransformer):
         self._swap_arithmetic(node)
         return self.generic_visit(node)
 
+    def visit_BoolOp(self, node: ast.BoolOp) -> ast.AST:
+        if self._hit(node):
+            node.op = ast.Or() if isinstance(node.op, ast.And) else ast.And()
+        return self.generic_visit(node)
+
     def _swap_arithmetic(self, node: ast.BinOp | ast.AugAssign) -> None:
         if type(node.op) in _ARITHMETIC and self._hit(node):
             node.op = _ARITHMETIC[type(node.op)]()

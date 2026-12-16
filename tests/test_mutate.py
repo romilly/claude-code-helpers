@@ -214,3 +214,16 @@ def test_arithmetic_inside_a_comparison_gives_a_mutant_for_each_operator() -> No
         (2, "def check(a, b, c, d):\n    return a - b * c < d"),
         (2, "def check(a, b, c, d):\n    return a + b / c < d"),
     ))
+
+
+@pytest.mark.parametrize("operator, swapped", [
+    ("and", "or"),
+    ("or", "and"),
+])
+def test_and_and_or_are_swapped(operator: str, swapped: str) -> None:
+    source = f"def check(a, b):\n    return a {operator} b\n"
+
+    result = mutate.mutants(source, {2})
+
+    assert_that(list(result),
+                equal_to([(2, f"def check(a, b):\n    return a {swapped} b")]))
