@@ -136,8 +136,8 @@ tests (process group, `MUTATION_TESTING`) are further Exceptions.
 
 ## The checks (this repo)
 
+- `venv/bin/python -m pytest`
 - `venv/bin/python -m pyright` (finds the venv from `pyproject.toml`)
-- `venv/bin/python -m pyright resources/skills/tdd-pipeline/scripts/ tests/test_mutate.py`
 - `venv/bin/python -m ruff check`
 - No import-linter contract (agreed: single stdlib script, no package).
 
