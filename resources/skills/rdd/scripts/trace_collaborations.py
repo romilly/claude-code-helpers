@@ -27,7 +27,7 @@ from collections import Counter
 from collections.abc import Iterable
 from pathlib import Path
 from types import CodeType, FrameType, TracebackType
-from typing import NamedTuple
+from typing import NamedTuple, Self
 
 monitoring = sys.monitoring
 
@@ -57,7 +57,7 @@ class CollaborationTracer:
         self._creations: Counter[tuple[str, str]] = Counter()
         self._tool_id: int | None = None
 
-    def __enter__(self) -> CollaborationTracer:
+    def __enter__(self) -> Self:
         self.start()
         return self
 

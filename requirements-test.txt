@@ -2,6 +2,6 @@
 
 pytest
 coverage
-pyright
+pyright==1.1.414
 PyHamcrest
-ruff
+ruff==0.17.7

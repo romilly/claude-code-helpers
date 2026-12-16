@@ -7,8 +7,13 @@ from types import ModuleType
 
 from hamcrest import assert_that, contains_inanyorder, empty, equal_to, has_entries
 
-from tests.collab_example import (AuditingPaymentGateway, Basket, FakePaymentGateway,
-                                  Ledger, PlaceOrder)
+from tests.collab_example import (
+    AuditingPaymentGateway,
+    Basket,
+    FakePaymentGateway,
+    Ledger,
+    PlaceOrder,
+)
 
 TRACER_PATH = (Path(__file__).parents[1]
                / "resources" / "skills" / "rdd" / "scripts" / "trace_collaborations.py")
@@ -32,27 +37,32 @@ def place_two_orders() -> None:
     order.place(Basket([3]))
 
 
-def edges_of(tracer: object) -> list[tuple[str, str, str, str, int]]:
+EdgeFields = tuple[str, str, str, str, int]
+
+
+def edges_of(tracer: object) -> list[EdgeFields]:
     return [tuple(e)[:5] for e in tracer.edges()]  # type: ignore[attr-defined]
 
 
 def test_records_collaborations_with_the_callee_class_its_role_and_counts():
     with tc.CollaborationTracer("tests.collab_example") as tracer:
         place_two_orders()
-    assert_that(edges_of(tracer), contains_inanyorder(
+    expected: list[EdgeFields] = [
         ("PlaceOrder", "Basket", "Basket", "total", 2),
         ("PlaceOrder", "FakePaymentGateway", "PaymentGateway", "charge", 2),
-    ))
+    ]
+    assert_that(edges_of(tracer), contains_inanyorder(*expected))
 
 
 def test_records_the_concrete_class_as_caller_even_when_it_implements_a_port():
     with tc.CollaborationTracer("tests.collab_example") as tracer:
         PlaceOrder(AuditingPaymentGateway(Ledger())).place(Basket([5]))
-    assert_that(edges_of(tracer), contains_inanyorder(
+    expected: list[EdgeFields] = [
         ("PlaceOrder", "Basket", "Basket", "total", 1),
         ("PlaceOrder", "AuditingPaymentGateway", "PaymentGateway", "charge", 1),
         ("AuditingPaymentGateway", "Ledger", "Ledger", "record", 1),
-    ))
+    ]
+    assert_that(edges_of(tracer), contains_inanyorder(*expected))
 
 
 def test_records_construction_separately_from_requests():
