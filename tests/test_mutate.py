@@ -282,3 +282,11 @@ def test_booleans_are_flipped_not_incremented() -> None:
     result = mutate.mutants(source, {2})
 
     assert_that(list(result), equal_to([(2, "def enabled():\n    return False")]))
+
+
+def test_floats_are_incremented_too() -> None:
+    source = "def rate():\n    return 0.5\n"
+
+    result = mutate.mutants(source, {2})
+
+    assert_that(list(result), equal_to([(2, "def rate():\n    return 1.5")]))

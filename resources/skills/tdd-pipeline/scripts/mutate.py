@@ -70,10 +70,12 @@ class _Mutator(ast.NodeTransformer):
         return node.operand if drop else node
 
     def visit_Constant(self, node: ast.Constant) -> ast.AST:
-        if type(node.value) is bool and self._hit(node):
-            node.value = not node.value
-        elif type(node.value) is int and self._hit(node):
-            node.value += 1
+        value = node.value
+        if isinstance(value, bool):
+            if self._hit(node):
+                node.value = not value
+        elif isinstance(value, (int, float)) and self._hit(node):
+            node.value = value + 1
         return node
 
     def _swap_arithmetic(self, node: ast.BinOp | ast.AugAssign) -> None:
