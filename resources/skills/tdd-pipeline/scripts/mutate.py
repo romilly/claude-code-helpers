@@ -69,6 +69,11 @@ class _Mutator(ast.NodeTransformer):
         self.generic_visit(node)
         return node.operand if drop else node
 
+    def visit_Constant(self, node: ast.Constant) -> ast.AST:
+        if type(node.value) is int and self._hit(node):
+            node.value += 1
+        return node
+
     def _swap_arithmetic(self, node: ast.BinOp | ast.AugAssign) -> None:
         if type(node.op) in _ARITHMETIC and self._hit(node):
             node.op = _ARITHMETIC[type(node.op)]()

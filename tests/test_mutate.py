@@ -266,3 +266,11 @@ def test_not_around_a_comparison_gives_a_mutant_for_each() -> None:
         (2, "def check(a, b):\n    return a < b"),
         (2, "def check(a, b):\n    return not a >= b"),
     ))
+
+
+def test_numbers_are_incremented() -> None:
+    source = "def limit():\n    return 10\n"
+
+    result = mutate.mutants(source, {2})
+
+    assert_that(list(result), equal_to([(2, "def limit():\n    return 11")]))
