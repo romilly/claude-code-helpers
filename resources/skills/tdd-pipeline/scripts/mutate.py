@@ -70,7 +70,9 @@ class _Mutator(ast.NodeTransformer):
         return node.operand if drop else node
 
     def visit_Constant(self, node: ast.Constant) -> ast.AST:
-        if type(node.value) is int and self._hit(node):
+        if type(node.value) is bool and self._hit(node):
+            node.value = not node.value
+        elif type(node.value) is int and self._hit(node):
             node.value += 1
         return node
 

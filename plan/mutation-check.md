@@ -117,7 +117,7 @@ report them, don't block).
   Proof run by the conductor after committing 1971abb: with `generic_visit` removed from `visit_UnaryOp`, only this test failed; restored, 44 passed.
 
 - [x] [TEST] Numbers are incremented
-- [ ] [TEST] Booleans are flipped, not incremented
+- [x] [TEST] Booleans are flipped, not incremented
 - [ ] [TEST] Floats are incremented too
 - [ ] [TEST] Mutant the tests miss is listed with file, line, old and new text, and fails the run; the old text is the original line, comment and formatting kept; a node spanning several lines is reported at its first line (seam 2)
 - [ ] [TEST] Mutant the tests catch is not listed (seam 2)

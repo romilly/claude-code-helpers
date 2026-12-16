@@ -274,3 +274,11 @@ def test_numbers_are_incremented() -> None:
     result = mutate.mutants(source, {2})
 
     assert_that(list(result), equal_to([(2, "def limit():\n    return 11")]))
+
+
+def test_booleans_are_flipped_not_incremented() -> None:
+    source = "def enabled():\n    return True\n"
+
+    result = mutate.mutants(source, {2})
+
+    assert_that(list(result), equal_to([(2, "def enabled():\n    return False")]))
