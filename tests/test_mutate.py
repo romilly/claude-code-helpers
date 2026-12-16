@@ -290,3 +290,11 @@ def test_floats_are_incremented_too() -> None:
     result = mutate.mutants(source, {2})
 
     assert_that(list(result), equal_to([(2, "def rate():\n    return 1.5")]))
+
+
+def test_float_too_large_to_change_when_incremented_gives_no_mutant() -> None:
+    source = "def big():\n    return 1e16\n"
+
+    result = mutate.mutants(source, {2})
+
+    assert_that(list(result), empty())

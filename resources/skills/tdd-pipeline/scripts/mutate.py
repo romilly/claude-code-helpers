@@ -74,7 +74,7 @@ class _Mutator(ast.NodeTransformer):
         if isinstance(value, bool):
             if self._hit(node):
                 node.value = not value
-        elif isinstance(value, (int, float)) and self._hit(node):
+        elif isinstance(value, (int, float)) and value + 1 != value and self._hit(node):
             node.value = value + 1
         return node
 
