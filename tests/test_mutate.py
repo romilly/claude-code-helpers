@@ -227,3 +227,14 @@ def test_and_and_or_are_swapped(operator: str, swapped: str) -> None:
 
     assert_that(list(result),
                 equal_to([(2, f"def check(a, b):\n    return a {swapped} b")]))
+
+
+def test_nested_boolean_operators_give_one_mutant_per_operator() -> None:
+    source = "def check(a, b, c):\n    return a and (b or c)\n"
+
+    result = mutate.mutants(source, {2})
+
+    assert_that(list(result), contains_inanyorder(
+        (2, "def check(a, b, c):\n    return a or (b or c)"),
+        (2, "def check(a, b, c):\n    return a and (b and c)"),
+    ))

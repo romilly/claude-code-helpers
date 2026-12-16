@@ -103,7 +103,7 @@ report them, don't block).
   Proof run by the conductor after committing 23a7220: dropping `generic_visit` from `visit_BinOp` failed only this test; so did dropping it from `visit_Compare`; restored, 36 passed.
 
 - [x] [TEST] `and` and `or` are swapped
-- [ ] [TEST] Nested boolean operators (`a and (b or c)`) give one mutant per operator (passes on arrival; prove by dropping `generic_visit` from `visit_BoolOp`)
+- [x] [TEST] Nested boolean operators (`a and (b or c)`) give one mutant per operator (passes on arrival; prove by dropping `generic_visit` from `visit_BoolOp`)
 - [ ] [TEST] `not` is dropped
 - [ ] [TEST] Numbers are incremented
 - [ ] [TEST] Booleans are flipped, not incremented
