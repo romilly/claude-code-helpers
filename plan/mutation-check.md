@@ -108,7 +108,7 @@ report them, don't block).
   Proof run by the conductor after committing bcb5a06: with `visit_BoolOp` returning the node without `generic_visit`, only this test failed; restored, 39 passed.
 
 - [x] [TEST] `not` is dropped
-- [ ] [TEST] Other unary operators (`-a`, `+a`, `~a`) are left alone (passes on arrival; prove by deleting the `isinstance` guard in `visit_UnaryOp`)
+- [x] [TEST] Other unary operators (`-a`, `+a`, `~a`) are left alone (passes on arrival; prove by deleting the `isinstance` guard in `visit_UnaryOp`)
 - [ ] [TEST] `not` around a comparison (`not a < b`) gives two mutants, one dropping the `not` and one flipping the comparison (passes on arrival; prove by dropping `generic_visit` from `visit_UnaryOp`)
 - [ ] [TEST] Numbers are incremented
 - [ ] [TEST] Booleans are flipped, not incremented

@@ -246,3 +246,12 @@ def test_not_is_dropped() -> None:
     result = mutate.mutants(source, {2})
 
     assert_that(list(result), equal_to([(2, "def check(a):\n    return a")]))
+
+
+@pytest.mark.parametrize("operator", ["-", "+", "~"])
+def test_other_unary_operators_are_left_alone(operator: str) -> None:
+    source = f"def calc(a):\n    return {operator}a\n"
+
+    result = mutate.mutants(source, {2})
+
+    assert_that(list(result), empty())
