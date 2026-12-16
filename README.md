@@ -12,9 +12,9 @@ spirit of [GOOS](https://www.amazon.co.uk/Growing-Object-Oriented-Software-Guide
 **The TDD pipeline** runs each planned test through a cycle of subagents: test writer,
 implementer, two reviewers and a refactorer. I've been running it on a real project for
 three days, and the results have exceeded my expectations. It's still experimental: it
-hasn't yet been compared formally with a single session on the same tasks. The reviewers
-find the untested code a mutation tester would, without running mutants: they're told how
-to look for it
+hasn't yet been compared formally with a single session on the same tasks. Experiments
+suggest the reviewers find many, if not all, of the bugs a mutation tester would, without
+running mutants: they're told how to look for them
 ([why](https://romilly.github.io/claude-code-helpers/explanation/tdd-pipeline-design.html#why-theres-no-mutation-testing)).
 
 ## Get started

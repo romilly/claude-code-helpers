@@ -53,7 +53,7 @@ may not import adapters.
 
 A mutation tester changes the new code one small step at a time (`<` to `<=`, `and` to
 `or`, a call removed) and reruns the tests. A change no test notices marks code that no
-test needs. That's a gap worth finding, but the pipeline finds it a cheaper way: the spec
+test needs. That's a gap worth finding, and the pipeline looks for it a cheaper way: the spec
 reviewer is told to make the same changes in its head. For each condition, operator,
 constant and call a commit adds, it names the test that would fail without it, or proposes
 one.
@@ -61,9 +61,10 @@ one.
 Running real mutants was tried and set aside. It runs deliberately broken code on your
 machine. It assumes a `src/` layout and pytest. And if the project is installed in editable
 mode, the tests import the original code rather than the mutant, so every mutant survives
-and the report is wrong without saying so. On a trial feature, the reviewers found every
-gap of this kind by reading the code. The unfinished mutation check is kept on the
-`experimental/mutation-check` branch.
+and the report is wrong without saying so. Experiments so far suggest that the reviewers
+find many, if not all, of the gaps a mutation tester would find, by reading the code alone.
+They haven't been compared directly with a mutation tester on the same code. The
+unfinished mutation check is kept on the `experimental/mutation-check` branch.
 
 ## What it costs
 
