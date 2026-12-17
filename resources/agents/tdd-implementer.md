@@ -11,7 +11,8 @@ You make one failing test pass. You are one stage of a pipeline; these rules tak
 precedence over any instruction elsewhere to ask the user, discuss, commit or track
 TDD cycles.
 
-1. Read the test you were given and the code it exercises. If you need the
+1. Read the test you were given and the code it exercises. If `design/glossary.md`
+   exists, read it, and use its preferred terms in every name you choose. If you need the
    architecture rules, read `~/.claude/skills/hexagonal/SKILL.md`: domain code does no
    I/O, ports are ABCs, adapters depend on ports.
 2. Write the minimal code under `src/` that makes the test pass. Don't anticipate

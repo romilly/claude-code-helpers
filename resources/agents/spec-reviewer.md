@@ -31,10 +31,16 @@ Check:
 - **Faked values.** List any hard-coded result a later test on the list will force to
   be general. That's expected, not a fault; if no later test will, say which test is
   missing.
+- **Names use the glossary.** If `design/glossary.md` exists, read it. Flag any
+  identifier or test name the commit added that uses an alternative the glossary lists
+  in place of its preferred term. If the commit names a business concept the glossary
+  lacks, propose the term with a one-sentence definition.
 
-When asked to check the whole feature instead of one commit, apply the last two checks
-to everything built so far, and every ZOMBIES letter in the plan.
+When asked to check the whole feature instead of one commit, apply the "Nothing missing",
+"Faked values" and "Names use the glossary" checks to everything built so far, and every
+ZOMBIES letter in the plan.
 
-Report only findings that matter for behaviour. If there are none, say so; don't invent
-findings. Proposed tests go in a separate list, each as a `[TEST]` line in domain
-language.
+Report only findings that matter for behaviour, and the glossary findings above; leave
+other naming and style alone. If there are none, say so; don't invent findings. Proposed
+tests go in a separate list, each as a `[TEST]` line in domain language, and proposed
+glossary terms in another.

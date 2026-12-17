@@ -29,6 +29,8 @@ The `rdd` skill has:
 
 - `references/rdd-vocabulary.md`: the terms, role stereotypes and control styles.
 - `assets/crc-template.md`: the format of a card file.
+- `assets/glossary-template.md`: the format of a project's glossary of business terms,
+  `design/glossary.md`, which the `tdd-pipeline` skill uses too.
 - `scripts/trace_collaborations.py`: records which classes call which while the tests
   run, and compares that with the cards.
 

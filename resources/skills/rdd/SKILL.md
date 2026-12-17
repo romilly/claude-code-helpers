@@ -35,13 +35,20 @@ Work with the user, one step at a time. Show each step's result before going on.
 
 1. **Design story.** Write a paragraph or two: what this part of the system does, what
    is similar that you can draw on, what success looks like, and what will be hardest.
-   Pick out its themes.
-2. **Candidates.** From the story and use case, list candidate objects. Keep a candidate
+   Pick out its themes. Read the project's glossary, `design/glossary.md`, first, and
+   add any new business terms the story brings up, with the user. If there isn't one,
+   start it from `assets/glossary-template.md`.
+2. **Candidates.** From the story and use case, list candidate objects. Name those from
+   the business with the glossary's terms. If a candidate has no matching term, ask the
+   user whether to add one, or confirm that it is purely a design object (a coordinator,
+   say), which the glossary leaves out. Keep a candidate
    only if you can name it, state its purpose in a sentence, give it a role stereotype,
    and give it one or two responsibilities. Look for roles, not just things: when more
    than one kind of object could do the same job, the job is a role.
 3. **Cards.** For each candidate, fill in the unlined side (name, purpose, stereotypes)
    and the lined side (responsibilities and collaborators).
+   - If the candidate has a glossary entry, link to it from the purpose line:
+     "A [Booking](../glossary.md#booking) is an information holder that ...".
    - State responsibilities at a higher level than methods, with strong verbs
      (calculate, reserve, merge) rather than weak ones (process, handle, manage).
    - Tag each one as knowing, doing or deciding.

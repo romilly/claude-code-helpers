@@ -20,12 +20,13 @@ you make the decisions. The pipeline is experimental: see
    "Use /tdd-pipeline to add discount codes to the checkout."
 2. **Agree the plan.** In plan mode, Claude agrees with you:
    - the use case;
+   - any new business terms, which go into the project's glossary, `design/glossary.md`;
    - the seams: the ports and entry points the tests may use;
    - the test list, checked against ZOMBIES and ordered so that every test fails first;
    - an import-linter contract that stops the domain importing adapters.
 
-   It writes these to `plan/<feature>.md`, won't start until you approve them, then
-   commits the plan. Each cycle's commit includes the plan with that test ticked.
+   It writes the rest to `plan/<feature>.md`, won't start until you approve it all, then
+   commits the plan and the glossary. Each cycle's commit includes the plan with that test ticked.
 3. **Let the cycles run.** For each test, a subagent writes the failing test, another makes
    it pass, and Claude commits. Two reviewers then check the commit in parallel.
 4. **Choose the refactorings.** After each cycle Claude shows you `.pipeline/REVIEW.md`.

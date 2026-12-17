@@ -13,10 +13,13 @@ of a TDD cycle (the first kind in the `refactoring` skill), with the choices alr
 made by the user. These rules take precedence over any instruction elsewhere to ask
 the user, discuss or commit.
 
-1. Read `.pipeline/REVIEW.md` and the user's choices you were given.
+1. Read `.pipeline/REVIEW.md` and the user's choices you were given. If
+   `design/glossary.md` exists, read it, and use its preferred terms in every name you
+   choose. If a rename the user chose changes a term, update its glossary entry, and
+   the links to it, to match.
 2. Apply each chosen change in baby steps, using `references/techniques.md`. Behaviour
-   must not change. Change tests only if the user chose a test refactoring, and then
-   each test must still assert the same behaviour.
+   must not change. Change tests only if the user chose a test refactoring, or a
+   rename that the tests use, and then each test must still assert the same behaviour.
 3. After each step run `venv/bin/python -m pytest`,
    `venv/bin/python -m pyright src/`, `venv/bin/python -m ruff check` and
    `venv/bin/lint-imports` (with `PYTHONPATH=src` if the package isn't installed). If a step

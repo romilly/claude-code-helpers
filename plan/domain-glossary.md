@@ -1,6 +1,7 @@
-# Planned: a domain glossary for the pipeline
+# A domain glossary for the pipeline
 
-Summary of a design discussion on 16 December 2026. Not yet implemented.
+Summary of a design discussion on 16 December 2026. A first version was written on
+17 December 2026; it hasn't been tried on a real project yet.
 
 ## The idea
 
@@ -48,22 +49,23 @@ In the `rdd` skill's process:
 In the `tdd-pipeline` skill:
 
 - **Before the first cycle:** the test list is already named in domain language; the
-  glossary makes that checkable rather than a matter of taste.
+  glossary makes that checkable rather than a matter of taste. The pipeline agrees new
+  terms itself, along with the use case, because it uses the `rdd` skill only when the
+  object design isn't obvious.
+- **Red and green:** the test writer and the implementer read the glossary before they
+  name anything. The test writer matters most, because it names things first.
 - **Refactoring:** when a name changes in the code, the glossary changes in the same
   commit. A stale glossary is worse than none.
 
 ## Enforcement
 
-Neither `spec-reviewer` nor `hex-reviewer` checks names today. Start with one line in a
-reviewer's brief: "Always use the glossary's preferred term; flag any identifier that
-uses a listed alternative." If that proves unreliable, add a script check in the style
-of `trace_collaborations.py`'s comparison with the cards. Not needed yet.
+`spec-reviewer` flags any identifier that uses a listed alternative, and proposes terms the
+glossary lacks. It is the one exception to the reviewers' rule of leaving names alone;
+`hex-reviewer` still skips naming. If that proves unreliable, add a script check in the
+style of `trace_collaborations.py`'s comparison with the cards. Not needed yet.
 
 ## Next steps
 
-1. Add `assets/glossary-template.md` (to the `rdd` skill, or a new skill), with the
-   header rule and one example entry.
-2. Update the `rdd` skill's steps 1–3 as above.
-3. Add the naming line to a reviewer agent's brief.
-4. Mention the glossary in the `tdd-pipeline` skill's "Before the first cycle" section.
-5. Try it on a real project before adding any scripted check.
+1. Try it on a real project. Look for synonyms that get past the test writer, and
+   whether `spec-reviewer` catches them.
+2. Decide from that whether a scripted check is worth adding.

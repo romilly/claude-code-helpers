@@ -30,6 +30,11 @@ handoff.
 user's decisions, so it is committed: when the user approves it, and with every cycle
 that ticks a test or changes it. Pass its path to every subagent that reads it.
 
+**The glossary** is a tracked file too, `design/glossary.md`: the business terms agreed
+with the user, shared by every feature. The subagents know its path and take their names
+from it. Only you change its entries, with the user's agreement, except that
+`tdd-refactorer` updates it as part of a rename the user chose.
+
 **The handoff files** are scratch data for one cycle. They live in `.pipeline/` at the
 project root, which must be in `.gitignore`; check that before you start. Never put the
 plan there.
@@ -41,7 +46,13 @@ plan there.
 
 ## Before the first cycle (with the user)
 
-1. Read the `hexagonal` skill. Agree the use case with the user, in plan mode.
+1. Read the `hexagonal` skill, and the project's glossary if it has one. Agree the use
+   case with the user, in plan mode.
+   **Agree the terms** at the same time: list the business terms the use case needs
+   that `design/glossary.md` lacks, and agree a definition of each with the user. If
+   there is no glossary yet, start one from
+   `~/.claude/skills/rdd/assets/glossary-template.md`, with only the terms this use
+   case needs.
 2. **Agree the seams.** List the ports (and, for the walking skeleton, the end-to-end
    entry point) that tests will exercise, each with one line on what testing there
    catches and what it misses. No test is planned at a seam the user hasn't agreed.
@@ -49,7 +60,7 @@ plan there.
    with the `rdd` skill first, and record each control centre's style in
    the plan.
 3. **Write the test list** in the plan, one line per test, as `- [ ] [TEST] ...`.
-   Name tests in domain language, describing behaviour, without articles:
+   Name tests in the glossary's terms, describing behaviour, without articles:
    `Empty cart totals zero`, not `calculate_total returns 0 when the list is empty`.
 4. **Check completeness with ZOMBIES.** For each letter, name the test that covers it
    or add one:
@@ -97,8 +108,8 @@ plan there.
 
    Add any frameworks the domain must not import (e.g. `fastapi`, `sqlalchemy`) to
    `forbidden_modules`. Commit the contract with the user's approval.
-7. Don't start until the user has approved the seams, the list and the contract.
-   Then commit the plan.
+7. Don't start until the user has approved the terms, the seams, the list and the
+   contract. Then commit the plan and the glossary.
 
 ## The checks
 
@@ -142,8 +153,10 @@ Take the first unchecked test in the plan. Stop the pipeline whenever
    don't do this: hex-reviewer checks architecture and test value, spec-reviewer
    checks scope. Then show the user `REVIEW.md`. If the user chooses changes, start
    `tdd-refactorer` with `REVIEW.md` and the user's choices, then run the checks (and
-   the patch comparison in step 2 unless the user chose a test refactoring) and commit
-   with a `Refactor:` message. If the user chooses none, go on.
+   the patch comparison in step 2 unless the user chose a test refactoring or a rename that the tests use) and commit
+   with a `Refactor:` message. If the user chooses none, go on. If `spec-reviewer`
+   proposed glossary terms, agree each definition with the user, add it to the glossary
+   and commit it. A rename that changes a term changes the glossary in the same commit.
 6. **New behaviour found** at any stage (by an agent, a reviewer or the user) goes into
    the plan as a new `[TEST]` line, placed by the ordering rule in step 5 of the
    planning, and the user confirms it before the next cycle. Code new behaviour only

@@ -13,6 +13,8 @@ or track TDD cycles.
 
 1. Read the plan at the path you were given (the agreed seams and the test list) and the `[TEST]` line
    you were given. Read the existing tests, ports and fake adapters before writing.
+   If `design/glossary.md` exists, read it, and use its preferred terms in every name
+   you choose, including the classes and methods your test calls into being.
    If you need the architecture rules, read `~/.claude/skills/hexagonal/SKILL.md`.
 2. Write that one test, at one of the agreed seams, and nothing more:
    - name it after the `[TEST]` line (`test_empty_cart_totals_zero`);
